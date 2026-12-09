@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { PALETTES } from "@/lib/data";
 import { BrandCopy, BrandMark } from "@/lib/icons";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useStore } from "./StoreProvider";
 
 const LINKS = [
@@ -59,12 +61,12 @@ export default function Header() {
           <BrandMark />
           <BrandCopy />
         </a>
-        <button
-          className="menu" type="button" aria-expanded={menuOpen} aria-controls="links"
+        <Button
+          variant="ghost" size="sm" className="menu" type="button" aria-expanded={menuOpen} aria-controls="links"
           onClick={() => setMenuOpen(o => !o)}
         >
           Menu
-        </button>
+        </Button>
         <nav aria-label="Main">
           <ul id="links" className={menuOpen ? "open" : undefined}>
             {LINKS.map(([href, label]) => (
@@ -82,18 +84,18 @@ export default function Header() {
         </nav>
         <div className="tools">
           {adminVisible && (
-            <button className="tb" id="adb" type="button" onClick={() => setAdminOpen(true)}>
+            <Button variant="outline" size="sm" className="tb" id="adb" type="button" onClick={() => setAdminOpen(true)}>
               Admin
-            </button>
+            </Button>
           )}
           <div className="pal" ref={palRef}>
-            <button
-              className="tb" id="palb" type="button"
+            <Button
+              variant="outline" size="sm" className="tb" id="palb" type="button"
               aria-expanded={palOpen} aria-controls="pm"
               onClick={e => { e.stopPropagation(); setPalOpen(o => !o); }}
             >
               Colours
-            </button>
+            </Button>
             {palOpen && (
               <div className="pm" id="pm">
                 <b>Colour palette</b>
@@ -109,19 +111,19 @@ export default function Header() {
                   ))}
                 </div>
                 <small id="pn">Palette: {PALETTES[paletteIdx][0]}</small>
-                <button
-                  className="tb" id="theme" type="button"
+                <Button
+                  variant="outline" size="sm" className="tb" id="theme" type="button"
                   aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
                   onClick={toggleDark}
                 >
                   {dark ? "Light" : "Dark"}
-                </button>
+                </Button>
               </div>
             )}
           </div>
-          <button className="tb" id="open" type="button" aria-controls="drawer" onClick={() => setDrawerOpen(true)}>
-            Cart <span id="cnt">{cartCount}</span>
-          </button>
+          <Button variant="outline" size="sm" className="tb" id="open" type="button" aria-controls="drawer" onClick={() => setDrawerOpen(true)}>
+            Cart <Badge id="cnt">{cartCount}</Badge>
+          </Button>
         </div>
       </div>
     </header>

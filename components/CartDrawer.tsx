@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { burst, money } from "@/lib/utils";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Textarea } from "@/components/ui/textarea";
 import { useStore } from "./StoreProvider";
 
 export default function CartDrawer() {
@@ -63,12 +71,11 @@ export default function CartDrawer() {
   };
 
   return (
-    <>
-      <div className="scrim" id="scrim" hidden={!drawerOpen} onClick={() => setDrawerOpen(false)} />
-      <aside className="drawer" id="drawer" aria-label="Shopping cart" hidden={!drawerOpen}>
+    <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
+      <SheetContent side="right" className="drawer" aria-describedby={undefined}>
         <div className="dh">
-          <h3>Your cart</h3>
-          <button id="close" type="button" aria-label="Close cart" onClick={() => setDrawerOpen(false)}>&times;</button>
+          <SheetTitle className="dh-title">Your cart</SheetTitle>
+          <Button id="close" type="button" variant="ghost" size="icon" aria-label="Close cart" onClick={() => setDrawerOpen(false)}>&times;</Button>
         </div>
         <div id="lines">
           {cart.length ? cart.map((l, k) => (
@@ -77,12 +84,12 @@ export default function CartDrawer() {
                 <b>{l.n}</b>
                 <small>Size {l.s}, {l.c}</small>
                 <div>{money(l.p)}</div>
-                <button className="rm" type="button" onClick={() => changeQty(k, -999)}>Remove</button>
+                <Button className="rm" type="button" variant="ghost" size="sm" onClick={() => changeQty(k, -999)}>Remove</Button>
               </div>
               <div className="qty">
-                <button type="button" data-k={k} data-d="-1" aria-label="Decrease quantity" onClick={() => changeQty(k, -1)}>−</button>
+                <Button type="button" variant="outline" size="icon" className="rounded-full" aria-label="Decrease quantity" onClick={() => changeQty(k, -1)}>−</Button>
                 <span>{l.q}</span>
-                <button type="button" data-k={k} data-d="1" aria-label="Increase quantity" onClick={() => changeQty(k, 1)}>+</button>
+                <Button type="button" variant="outline" size="icon" className="rounded-full" aria-label="Increase quantity" onClick={() => changeQty(k, 1)}>+</Button>
               </div>
             </div>
           )) : (
@@ -100,9 +107,11 @@ export default function CartDrawer() {
           <div className="fb"><i id="fdi" style={{ width: Math.min(100, subtotal / freeOver * 100) + "%" }} /></div>
         </div>
         <div className="promo">
-          <input id="pc" placeholder="Promo code" aria-label="Promo code" value={promo} onChange={e => setPromo(e.target.value)} />
-          <button type="button" className="chip" id="pa" onClick={applyPromo}>Apply</button>
+          <Label htmlFor="pc" className="sr-only">Promo code</Label>
+          <Input id="pc" placeholder="Promo code" value={promo} onChange={e => setPromo(e.target.value)} />
+          <Button type="button" variant="outline" className="chip" id="pa" onClick={applyPromo}>Apply</Button>
         </div>
+        <Separator />
         <div className="sum">
           <div><span>Subtotal</span><span id="sub">{money(subtotal)}</span></div>
           <div id="dr" hidden={!discount}><span>Discount</span><span id="dis">−{money(discount)}</span></div>
@@ -110,20 +119,33 @@ export default function CartDrawer() {
         </div>
         <div className="tl"><span>Total</span><span id="tot">{money(total)}</span></div>
         <div className="co">
-          <input id="cn" placeholder="Full name" autoComplete="name" aria-label="Full name" value={name} onChange={e => setName(e.target.value)} />
-          <input id="cp" type="tel" inputMode="tel" placeholder="Mobile, e.g. 0771234567" autoComplete="tel" aria-label="Mobile number" value={phone} onChange={e => setPhone(e.target.value)} />
-          <textarea id="ca" rows={2} placeholder="Delivery address and town" autoComplete="street-address" aria-label="Delivery address" value={addr} onChange={e => setAddr(e.target.value)} />
-          <select id="paym" aria-label="Payment method" value={pay} onChange={e => setPay(e.target.value)}>
-            <option>Cash on delivery</option>
-            <option>Bank transfer</option>
-          </select>
+          <Label htmlFor="cn" className="sr-only">Full name</Label>
+          <Input id="cn" placeholder="Full name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} />
+          <Label htmlFor="cp" className="sr-only">Mobile number</Label>
+          <Input id="cp" type="tel" inputMode="tel" placeholder="Mobile, e.g. 0771234567" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} />
+          <Label htmlFor="ca" className="sr-only">Delivery address</Label>
+          <Textarea id="ca" rows={2} placeholder="Delivery address and town" autoComplete="street-address" value={addr} onChange={e => setAddr(e.target.value)} />
+          <Label htmlFor="paym" className="sr-only">Payment method</Label>
+          <Select value={pay} onValueChange={setPay}>
+            <SelectTrigger id="paym" aria-label="Payment method">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Cash on delivery">Cash on delivery</SelectItem>
+              <SelectItem value="Bank transfer">Bank transfer</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
-        <div id="cerr" role="alert">{err}</div>
+        {err && (
+          <Alert variant="destructive" id="cerr" className="cerr-alert">
+            <AlertDescription>{err}</AlertDescription>
+          </Alert>
+        )}
         <p className="note">We confirm your order and delivery time on WhatsApp before dispatch.</p>
-        <button className="btn solid" id="send" type="button" disabled={!cartCount} onClick={send}>
+        <Button variant="default" className="btn solid" id="send" type="button" disabled={!cartCount} onClick={send}>
           Send order on WhatsApp
-        </button>
-      </aside>
-    </>
+        </Button>
+      </SheetContent>
+    </Sheet>
   );
 }

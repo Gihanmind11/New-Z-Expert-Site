@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Toaster } from "sonner";
 import AdminModal from "./AdminModal";
 import Reveal from "./Reveal";
 import CartDrawer from "./CartDrawer";
@@ -57,6 +58,18 @@ export default function Storefront() {
       <AdminModal />
       <QuickView />
       <Floating />
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          style: {
+            background: "var(--navy)",
+            color: "#fff",
+            border: "1px solid var(--edge)",
+            borderRadius: "999px",
+            fontSize: "14px",
+          },
+        }}
+      />
     </>
   );
 }

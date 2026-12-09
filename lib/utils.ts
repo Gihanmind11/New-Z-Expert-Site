@@ -1,3 +1,11 @@
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+/** shadcn/ui classname helper */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
 export const money = (v: number) => "LKR " + v.toLocaleString("en-US");
 
 /** Small confetti burst at (x, y) — same effect as the original page. */

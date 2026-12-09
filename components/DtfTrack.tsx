@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useStore } from "./StoreProvider";
 
 const GARMENT_COLOURS = [
   { name: "Midnight Black", col: "#111625", tc: "#f3bd55" },
   { name: "Royal Navy", col: "#0c2266", tc: "#ffffff" },
-  { name: "Crisp White", col: "#f4f7fc", tc: "#07143f" },
+  { name: "Crisp White", col: "#f4f7fc", tc: "#173a63" },
   { name: "Olive Green", col: "#55663b", tc: "#f3bd55" },
 ] as const;
 
@@ -52,13 +56,14 @@ export function DtfSection() {
                 <small style={{ display: "block", color: "var(--soft)", marginBottom: 6, fontWeight: 600 }}>1. Choose garment colour</small>
                 <div className="dtf-row" id="dtf-cols">
                   {GARMENT_COLOURS.map((g, i) => (
-                    <button
-                      key={g.name} type="button"
+                    <Button
+                      key={g.name} type="button" size="sm"
+                      variant={i === colIdx ? "default" : "outline"}
                       className={"dtf-pill" + (i === colIdx ? " on" : "")}
                       onClick={() => setColIdx(i)}
                     >
                       {g.name}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -66,33 +71,43 @@ export function DtfSection() {
                 <small style={{ display: "block", color: "var(--soft)", marginBottom: 6, fontWeight: 600 }}>2. Print size &amp; placement</small>
                 <div className="dtf-row" id="dtf-sz">
                   {PLACEMENTS.map(p => (
-                    <button
-                      key={p.id} type="button"
+                    <Button
+                      key={p.id} type="button" size="sm"
+                      variant={p.id === ps ? "default" : "outline"}
                       className={"dtf-pill" + (p.id === ps ? " on" : "")}
                       onClick={() => setPs(p.id)}
                     >
                       {p.name}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
-              <input
+              <Label htmlFor="dtf-txt" className="sr-only">Custom print text</Label>
+              <Input
                 id="dtf-txt" maxLength={24} placeholder="Type custom text or brand name (e.g. Z-EXPERT)"
-                aria-label="Custom print text" value={text}
+                value={text}
                 onChange={e => setText(e.target.value)}
               />
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <select id="dtf-gsize" aria-label="Garment size" value={gsize} onChange={e => setGsize(e.target.value)}>
-                  <option>Size: M</option><option>Size: L</option><option>Size: XL</option><option>Size: XXL</option>
-                </select>
-                <input
-                  id="dtf-qty" type="number" min="1" placeholder="Qty" aria-label="Quantity"
+                <Label htmlFor="dtf-gsize" className="sr-only">Garment size</Label>
+                <Select value={gsize} onValueChange={setGsize}>
+                  <SelectTrigger id="dtf-gsize" className="dtf-select" aria-label="Garment size"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Size: M">Size: M</SelectItem>
+                    <SelectItem value="Size: L">Size: L</SelectItem>
+                    <SelectItem value="Size: XL">Size: XL</SelectItem>
+                    <SelectItem value="Size: XXL">Size: XXL</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Label htmlFor="dtf-qty" className="sr-only">Quantity</Label>
+                <Input
+                  id="dtf-qty" type="number" min="1" placeholder="Qty"
                   value={qty} onChange={e => setQty(e.target.value)}
                 />
               </div>
-              <button type="button" className="btn solid" id="dtf-send" onClick={send}>
+              <Button type="button" variant="default" className="btn solid" id="dtf-send" onClick={send}>
                 Order Custom Print on WhatsApp
-              </button>
+              </Button>
             </div>
           </div>
           <div className="dtf-preview">
@@ -167,14 +182,15 @@ export function TrackSection() {
               Enter your WhatsApp order ID (e.g. <code>ZX-2026</code>) or mobile number to view courier progress.
             </small>
             <div className="trk-form">
-              <input
-                id="trk-in" placeholder="Order ID or mobile (e.g. ZX-2026)" aria-label="Order ID or mobile number"
+              <Label htmlFor="trk-in" className="sr-only">Order ID or mobile number</Label>
+              <Input
+                id="trk-in" placeholder="Order ID or mobile (e.g. ZX-2026)"
                 value={input} onChange={e => setInput(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter") track(); }}
               />
-              <button type="button" className="btn solid" id="trk-btn" style={{ padding: "12px 18px" }} onClick={track}>
+              <Button type="button" variant="default" className="btn solid" id="trk-btn" style={{ padding: "12px 18px" }} onClick={track}>
                 Track
-              </button>
+              </Button>
             </div>
             <div className="trk-res" id="trk-out">
               <div>

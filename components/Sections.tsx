@@ -4,6 +4,13 @@ import { useState } from "react";
 import { BUNDLES } from "@/lib/data";
 import { BrandCopy, BrandMark, PlainMark } from "@/lib/icons";
 import { burst, money } from "@/lib/utils";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { useStore } from "./StoreProvider";
 
 /* ---------------- Collections ---------------- */
@@ -52,7 +59,7 @@ export function Bundles() {
         <div className="bundles">
           {BUNDLES.map(b => (
             <article className="bcard" key={b.title}>
-              <span className="bsave">{b.save}</span>
+              <Badge className="bsave">{b.save}</Badge>
               <div>
                 <small style={{ color: "var(--mute)", fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase" }}>{b.tag}</small>
                 <h3>{b.title}</h3>
@@ -63,8 +70,8 @@ export function Bundles() {
               </div>
               <div className="bfoot">
                 <div className="bprice"><b>{money(b.price)}</b><s>{money(b.was)}</s></div>
-                <button
-                  type="button" className="btn add-bundle"
+                <Button
+                  type="button" variant="default" className="btn add-bundle"
                   onClick={e => {
                     b.lines.forEach(l => addLine({ ...l }));
                     const r = e.currentTarget.getBoundingClientRect();
@@ -74,7 +81,7 @@ export function Bundles() {
                   }}
                 >
                   Add Set
-                </button>
+                </Button>
               </div>
             </article>
           ))}
@@ -149,13 +156,23 @@ export function Wholesale() {
           <p className="lead" style={{ margin: "18px 0 0" }}>Custom logo printing and private label available on request.</p>
         </div>
         <form id="rfq" onSubmit={submit}>
-          <input id="rn" placeholder="Name or company" required aria-label="Name or company" value={name} onChange={e => setName(e.target.value)} />
-          <input id="rq" type="number" min="10" placeholder="Quantity (minimum 10)" required aria-label="Quantity" value={qty} onChange={e => setQty(e.target.value)} />
-          <select id="rc" aria-label="Category" value={cat} onChange={e => setCat(e.target.value)}>
-            <option>Men</option><option>Women</option><option>Kids</option><option>Mixed</option>
-          </select>
-          <textarea id="rd" rows={3} placeholder="Sizes, colours, logo or deadline" aria-label="Details" value={details} onChange={e => setDetails(e.target.value)} />
-          <button className="btn solid" type="submit">Request a quote</button>
+          <Label htmlFor="rn" className="sr-only">Name or company</Label>
+          <Input id="rn" placeholder="Name or company" required value={name} onChange={e => setName(e.target.value)} />
+          <Label htmlFor="rq" className="sr-only">Quantity</Label>
+          <Input id="rq" type="number" min="10" placeholder="Quantity (minimum 10)" required value={qty} onChange={e => setQty(e.target.value)} />
+          <Label htmlFor="rc" className="sr-only">Category</Label>
+          <Select value={cat} onValueChange={setCat}>
+            <SelectTrigger id="rc" className="bulk-select" aria-label="Category"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Men">Men</SelectItem>
+              <SelectItem value="Women">Women</SelectItem>
+              <SelectItem value="Kids">Kids</SelectItem>
+              <SelectItem value="Mixed">Mixed</SelectItem>
+            </SelectContent>
+          </Select>
+          <Label htmlFor="rd" className="sr-only">Details</Label>
+          <Textarea id="rd" rows={3} placeholder="Sizes, colours, logo or deadline" value={details} onChange={e => setDetails(e.target.value)} />
+          <Button variant="default" className="btn solid" type="submit">Request a quote</Button>
         </form>
       </div>
     </section>
@@ -213,12 +230,18 @@ export function Faq() {
       <div className="wrap faq">
         <h2>Questions, answered</h2>
         <p className="lead">Everything you need to know before you order.</p>
-        {FAQS.map(([q, a]) => (
-          <details key={q}>
-            <summary>{q}</summary>
-            <p>{a}</p>
-          </details>
-        ))}
+        <Accordion type="single" collapsible>
+          {FAQS.map(([q, a], i) => (
+            <AccordionItem key={q} value={"faq-" + i} className="faq-item">
+              <AccordionTrigger className="faq-trigger [&>svg]:text-primary">
+                <span>{q}</span>
+              </AccordionTrigger>
+              <AccordionContent className="faq-content">
+                <p>{a}</p>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
@@ -253,12 +276,20 @@ export function Contact() {
             <div className="hh">Opening hours<span id="hrs">{cfg.hours}</span></div>
           </div>
           <form id="f" onSubmit={submit}>
-            <input id="n" placeholder="Your name" required aria-label="Your name" value={name} onChange={e => setName(e.target.value)} />
-            <select id="c" aria-label="Category" value={cat} onChange={e => setCat(e.target.value)}>
-              <option>Men</option><option>Women</option><option>Kids</option>
-            </select>
-            <textarea id="m" rows={4} placeholder="What would you like? Include size, colour and delivery town." required aria-label="Order details" value={msg} onChange={e => setMsg(e.target.value)} />
-            <button className="btn solid" type="submit">Send on WhatsApp</button>
+            <Label htmlFor="n" className="sr-only">Your name</Label>
+            <Input id="n" placeholder="Your name" required value={name} onChange={e => setName(e.target.value)} />
+            <Label htmlFor="c" className="sr-only">Category</Label>
+            <Select value={cat} onValueChange={setCat}>
+              <SelectTrigger id="c" className="contact-select" aria-label="Category"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Men">Men</SelectItem>
+                <SelectItem value="Women">Women</SelectItem>
+                <SelectItem value="Kids">Kids</SelectItem>
+              </SelectContent>
+            </Select>
+            <Label htmlFor="m" className="sr-only">Order details</Label>
+            <Textarea id="m" rows={4} placeholder="What would you like? Include size, colour and delivery town." required value={msg} onChange={e => setMsg(e.target.value)} />
+            <Button variant="default" className="btn solid" type="submit">Send on WhatsApp</Button>
             <div id="note" role="status">{note}</div>
           </form>
         </div>

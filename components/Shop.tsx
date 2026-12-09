@@ -3,7 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { CMAP } from "@/lib/data";
 import { ProductIcon } from "@/lib/icons";
-import type { Product } from "@/lib/types";
+import type { Product, SortKey } from "@/lib/types";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { burst, bumpCartBadge, money } from "@/lib/utils";
 import { useStore } from "./StoreProvider";
 
@@ -41,37 +47,37 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
   };
 
   return (
-    <article className="item" style={{ animationDelay: Math.min(index, 8) * 45 + "ms" }}>
+    <Card role="article" className="item" style={{ animationDelay: Math.min(index, 8) * 45 + "ms" }}>
       <div className="pic">
-        {product.nw ? <span className="tag">New</span> : null}
-        <button
-          type="button" className="hrt" aria-label="Save to wishlist" aria-pressed={saved}
+        {product.nw ? <Badge className="tag">New</Badge> : null}
+        <Button
+          type="button" variant="ghost" size="icon" className="hrt" aria-label="Save to wishlist" aria-pressed={saved}
           onClick={() => toggleWish(product.n)}
         >
           {saved ? "♥" : "♡"}
-        </button>
+        </Button>
         {product.img ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={product.img} alt={product.n} loading="lazy" decoding="async" />
         ) : (
           <ProductIcon icon={product.ic} />
         )}
-        <button type="button" className="qvb" onClick={() => setQuick(product)}>Quick view</button>
+        <Button type="button" variant="secondary" size="sm" className="qvb" onClick={() => setQuick(product)}>Quick view</Button>
       </div>
-      <div className="info">
+      <CardContent className="info">
         <h3>{product.n}</h3>
         <small>{product.d}</small>
         <div className="sz">
           {sizes.map(s => (
-            <button key={s} type="button" className={s === size ? "on" : undefined} onClick={() => setSize(s)}>
+            <Button key={s} type="button" size="sm" variant={s === size ? "default" : "outline"} className={s === size ? "on" : undefined} onClick={() => setSize(s)}>
               {s}
-            </button>
+            </Button>
           ))}
         </div>
         <div className="sw">
           {colours.map(c => (
-            <button
-              key={c} type="button"
+            <Button
+              key={c} type="button" size="icon" variant="outline"
               className={"c" + (c === colour ? " on" : "")}
               style={{ background: CMAP[c.trim().toLowerCase()] || "#8a8fa6" }}
               title={c} aria-label={c}
@@ -96,18 +102,18 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
           <div className="low">Only {product.st} left</div>
         ) : null}
         <label className="cmp">
-          <input
-            type="checkbox" aria-label="Compare this product"
+          <Checkbox
+            className="cmp-check" aria-label="Compare this product"
             checked={compare.includes(product.n)}
-            onChange={e => toggleCompare(product.n, e.target.checked)}
+            onCheckedChange={v => toggleCompare(product.n, v === true)}
           />{" "}
           Compare
         </label>
-        <button type="button" className="btn add" disabled={soldOut} onClick={onAdd}>
+        <Button type="button" variant="default" className="btn add" disabled={soldOut} onClick={onAdd}>
           {soldOut ? "Sold out" : added ? "Added" : "Add to cart"}
-        </button>
-      </div>
-    </article>
+        </Button>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -174,43 +180,48 @@ export default function Shop() {
       <div className="wrap">
         <h2>Shop the collection</h2>
         <p className="lead">Choose a category, pick your size and colour, then add items to your cart.</p>
-        <button className="btn solid" id="aib" type="button" style={{ marginBottom: 18 }} onClick={() => setAiOpen(true)}>
+        <Button variant="default" className="btn solid" id="aib" type="button" style={{ marginBottom: 18 }} onClick={() => setAiOpen(true)}>
           Ask the AI stylist
-        </button>
+        </Button>
         <div className="filters" role="group" aria-label="Filter products">
           {CHIPS.map(([f, label]) => (
-            <button
-              key={f} type="button" className="chip" data-f={f}
+            <Button
+              key={f} type="button" variant={cur === f ? "default" : "outline"} className="chip" data-f={f}
               aria-pressed={cur === f} onClick={() => setCur(f)}
             >
               {label}
-            </button>
+            </Button>
           ))}
         </div>
         <div className="toolbar">
-          <input
+          <Input
             id="sq" type="search" placeholder="Search products" aria-label="Search products"
             value={query} onChange={e => setQuery(e.target.value)}
           />
-          <select id="so" aria-label="Sort products" value={sort} onChange={e => setSort(e.target.value as typeof sort)}>
-            <option value="def">Sort: Featured</option>
-            <option value="lo">Price: low to high</option>
-            <option value="hi">Price: high to low</option>
-            <option value="rt">Top rated</option>
-            <option value="off">Biggest discount</option>
-          </select>
+          <Select value={sort} onValueChange={v => setSort(v as SortKey)}>
+            <SelectTrigger id="so" className="toolbar-select" aria-label="Sort products">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="def">Sort: Featured</SelectItem>
+              <SelectItem value="lo">Price: low to high</SelectItem>
+              <SelectItem value="hi">Price: high to low</SelectItem>
+              <SelectItem value="rt">Top rated</SelectItem>
+              <SelectItem value="off">Biggest discount</SelectItem>
+            </SelectContent>
+          </Select>
           {voiceOk && (
-            <button type="button" className={"rst" + (listening ? " on" : "")} id="mic" onClick={startVoice}>
+            <Button type="button" variant="outline" className={"rst" + (listening ? " on" : "")} id="mic" onClick={startVoice}>
               Voice
-            </button>
+            </Button>
           )}
-          <button
-            type="button" className="rst" id="cmpb"
+          <Button
+            type="button" variant="outline" className="rst" id="cmpb"
             disabled={compare.length < 2} onClick={() => setCompareOpen(true)}
           >
             Compare ({compare.length})
-          </button>
-          <button type="button" className="rst" id="clr" onClick={resetFilters}>Reset</button>
+          </Button>
+          <Button type="button" variant="outline" className="rst" id="clr" onClick={resetFilters}>Reset</Button>
         </div>
         <p className="res" id="cnt2" aria-live="polite">
           Showing {visible.length} of {products.length} products

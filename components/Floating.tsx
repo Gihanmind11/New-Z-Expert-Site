@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { LIVE_FEED } from "@/lib/data";
 import { money } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { useStore } from "./StoreProvider";
 
 export default function Floating() {
   const {
     cart, cartCount, disc, freeDelivery, fee, freeOver,
-    setDrawerOpen, toast, cfg,
+    setDrawerOpen, cfg,
   } = useStore();
   const [showUp, setShowUp] = useState(false);
   const [liveIdx, setLiveIdx] = useState(0);
@@ -44,29 +45,32 @@ export default function Floating() {
 
   return (
     <>
-      <button
+      <Button
         className="cbar" id="cbar" type="button" hidden={!cartCount}
         onClick={() => setDrawerOpen(true)}
       >
         <span id="cbn">{cartCount} {cartCount === 1 ? "item" : "items"}</span>
         <b id="cbt">{money(total)}</b>
         <span>View cart</span>
-      </button>
-      <a className="up" id="up" href="#top" aria-label="Back to top" hidden={!showUp}>↑</a>
-      <div id="toast" role="status" className={toast ? "show" : undefined}>{toast}</div>
+      </Button>
+      <Button asChild size="icon" className="up" hidden={!showUp}>
+        <a id="up" href="#top" aria-label="Back to top">↑</a>
+      </Button>
       <div className={"live-pop" + (liveShow ? " show" : "")} id="live-pop" role="status" aria-live="polite">
         <span className="dot" />
         <div id="live-txt"><b>{feed[0]}</b> just {feed[1]}</div>
-        <button
-          type="button" id="live-x" aria-label="Dismiss"
+        <Button
+          type="button" id="live-x" variant="ghost" size="icon" aria-label="Dismiss"
           onClick={() => { closedRef.current = true; setLiveShow(false); }}
         >
           &times;
-        </button>
+        </Button>
       </div>
-      <a className="wa" href={`https://wa.me/${cfg.phone}`} target="_blank" rel="noopener">
-        Chat on WhatsApp
-      </a>
+      <Button asChild className="wa">
+        <a href={`https://wa.me/${cfg.phone}`} target="_blank" rel="noopener">
+          Chat on WhatsApp
+        </a>
+      </Button>
     </>
   );
 }

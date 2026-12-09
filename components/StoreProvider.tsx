@@ -4,6 +4,7 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState,
   type ReactNode,
 } from "react";
+import { toast as sonnerToast } from "sonner";
 import {
   DEFAULT_CFG, DEFAULT_FEE, DEFAULT_FREE_OVER, DEFAULT_PRODUCTS,
   PALETTES, PALETTE_VARS, SPIN_PRIZES,
@@ -62,7 +63,6 @@ interface StoreCtx {
   paletteIdx: number;
   setPalette: (i: number) => void;
 
-  toast: string;
   showToast: (t: string) => void;
 }
 
@@ -113,14 +113,10 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
 
   const [dark, setDark] = useState(false);
   const [paletteIdx, setPaletteIdx] = useState(0);
-  const [toast, setToast] = useState("");
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const loaded = useRef(false);
 
   const showToast = useCallback((t: string) => {
-    setToast(t);
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(""), 1600);
+    sonnerToast(t, { duration: 1600 });
   }, []);
 
   const applySpinValues = useCallback((i: number) => {
@@ -247,12 +243,12 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
     adminOpen, setAdminOpen, adminVisible,
     dark, toggleDark: () => setDark(d => !d),
     paletteIdx, setPalette: setPaletteIdx,
-    toast, showToast,
+    showToast,
   }), [
     products, cfg, fee, freeOver, share, cart, addLine, changeQty, disc, freeDelivery,
     wish, toggleWish, compare, toggleCompare, cur, query, sort, resetFilters,
     drawerOpen, quick, compareOpen, spinOpen, spinPrizeIdx, applySpinPrize,
-    aiOpen, adminOpen, adminVisible, dark, paletteIdx, toast, showToast,
+    aiOpen, adminOpen, adminVisible, dark, paletteIdx, showToast,
   ]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

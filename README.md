@@ -21,6 +21,7 @@ Store data (12 sample products in `lib/products.json`) and shop settings live in
 - `app/layout.tsx` — metadata, theme bootstrap, global CSS
 - `app/globals.css` — all styles ported verbatim from the original page (incl. responsive rules)
 - `app/page.tsx` — entry point, wraps the store
+- `components/ui/` — shadcn/ui components (Button, Input, Textarea, Label, Select, Checkbox, Badge, Card, Dialog, Sheet, Accordion, Alert, Separator) on Radix primitives + Tailwind v4; toasts via Sonner
 - `components/StoreProvider.tsx` — cart, wishlist, compare, filters, theme/palette, modals, toasts (React context)
 - `components/Header.tsx`, `Hero.tsx`, `Shop.tsx`, `Sections.tsx`, `DtfTrack.tsx` — page sections
 - `components/CartDrawer.tsx`, `Modals.tsx` (quick view / compare / spin & win / AI stylist), `AdminModal.tsx`, `Floating.tsx` (cart bar, back-to-top, live-pop, WhatsApp)

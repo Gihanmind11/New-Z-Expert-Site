@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import { ProductIcon } from "@/lib/icons";
 import type { Product } from "@/lib/types";
 import { money } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useStore } from "./StoreProvider";
 
 interface FormState {
@@ -59,8 +65,8 @@ export default function AdminModal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [adminOpen]);
 
-  const set = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
-    setForm(f => ({ ...f, [k]: e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value }));
+  const set = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm(f => ({ ...f, [k]: e.target.value }));
 
   const resetForm = () => {
     setForm(EMPTY); setEditIdx(-1); setCurImg("");
@@ -149,32 +155,43 @@ export default function AdminModal() {
   const previewImg = editIdx >= 0 ? (curImg || list[editIdx]?.img || "") : curImg;
 
   return (
-    <>
-      <div className="scrim" id="adm-scrim" hidden={!adminOpen} onClick={() => setAdminOpen(false)} />
-      <div className="modal adm" id="adm" role="dialog" aria-modal="true" aria-label="Admin products" hidden={!adminOpen}>
-        <button className="x" data-x type="button" aria-label="Close" onClick={() => setAdminOpen(false)}>&times;</button>
-        <h3>Admin: products</h3>
+    <Dialog open={adminOpen} onOpenChange={setAdminOpen}>
+      <DialogContent className="modal adm" aria-describedby={undefined}>
+        <Button className="x" data-x type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setAdminOpen(false)}>&times;</Button>
+        <DialogTitle className="dlg-title">Admin: products</DialogTitle>
         <p className="lead" style={{ margin: "4px 0 0" }}>
           Add or edit sample products. Changes are saved only in this browser and are not shared with customers or other devices. Connect a secure backend before launch.
         </p>
         <form id="pf" onSubmit={submit}>
-          <input id="fn" className="w" placeholder="Product name" required aria-label="Product name" value={form.n} onChange={set("n")} />
-          <select id="fc" aria-label="Category" value={form.cat} onChange={set("cat")}>
-            <option value="men">Men</option>
-            <option value="women">Women</option>
-            <option value="kids">Kids</option>
-          </select>
-          <input id="fp" type="number" min="1" placeholder="Price (LKR)" required aria-label="Price in LKR" value={form.p} onChange={set("p")} />
-          <input id="fo" type="number" min="1" placeholder="Old price (optional)" aria-label="Old price" value={form.o} onChange={set("o")} />
-          <input id="fs" type="number" min="0" placeholder="Stock (0 = sold out)" aria-label="Stock" value={form.st} onChange={set("st")} />
-          <input id="fd" className="w" placeholder="Fabric and fit, e.g. Cotton, regular fit" aria-label="Description" value={form.d} onChange={set("d")} />
-          <input id="fz" className="w" placeholder="Sizes, comma separated (e.g. S, M, L, XL)" aria-label="Sizes" value={form.sz} onChange={set("sz")} />
-          <input id="fcl" className="w" placeholder="Colours, comma separated (e.g. Navy, White, Black)" aria-label="Colours" value={form.cl} onChange={set("cl")} />
-          <label className="w">
-            <input id="fw" type="checkbox" checked={form.nw} onChange={set("nw")} /> Show New badge
+          <Label htmlFor="fn" className="sr-only">Product name</Label>
+          <Input id="fn" className="w" placeholder="Product name" required value={form.n} onChange={set("n")} />
+          <Label htmlFor="fc" className="sr-only">Category</Label>
+          <Select value={form.cat} onValueChange={v => setForm(f => ({ ...f, cat: v }))}>
+            <SelectTrigger id="fc" className="adm-select" aria-label="Category"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="men">Men</SelectItem>
+              <SelectItem value="women">Women</SelectItem>
+              <SelectItem value="kids">Kids</SelectItem>
+            </SelectContent>
+          </Select>
+          <Label htmlFor="fp" className="sr-only">Price in LKR</Label>
+          <Input id="fp" type="number" min="1" placeholder="Price (LKR)" required value={form.p} onChange={set("p")} />
+          <Label htmlFor="fo" className="sr-only">Old price</Label>
+          <Input id="fo" type="number" min="1" placeholder="Old price (optional)" value={form.o} onChange={set("o")} />
+          <Label htmlFor="fs" className="sr-only">Stock</Label>
+          <Input id="fs" type="number" min="0" placeholder="Stock (0 = sold out)" value={form.st} onChange={set("st")} />
+          <Label htmlFor="fd" className="sr-only">Description</Label>
+          <Input id="fd" className="w" placeholder="Fabric and fit, e.g. Cotton, regular fit" value={form.d} onChange={set("d")} />
+          <Label htmlFor="fz" className="sr-only">Sizes</Label>
+          <Input id="fz" className="w" placeholder="Sizes, comma separated (e.g. S, M, L, XL)" value={form.sz} onChange={set("sz")} />
+          <Label htmlFor="fcl" className="sr-only">Colours</Label>
+          <Input id="fcl" className="w" placeholder="Colours, comma separated (e.g. Navy, White, Black)" value={form.cl} onChange={set("cl")} />
+          <label className="w" htmlFor="fw">
+            <Checkbox id="fw" className="adm-check" checked={form.nw} onCheckedChange={v => setForm(f => ({ ...f, nw: v === true }))} /> Show New badge
           </label>
           <div className="w">
-            <input id="fi" type="file" accept="image/*" aria-label="Product photo" onChange={e => onFile(e.target.files?.[0])} />
+            <Label htmlFor="fi" className="sr-only">Product photo</Label>
+            <Input id="fi" type="file" accept="image/*" onChange={e => onFile(e.target.files?.[0])} />
             {previewImg ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img id="fv" src={previewImg} alt="Photo preview" />
@@ -183,11 +200,11 @@ export default function AdminModal() {
             )}
           </div>
           <div className="w pa" style={{ margin: 0 }}>
-            <button className="btn solid" id="fsave" type="submit">{editIdx >= 0 ? "Save changes" : "Add product"}</button>
+            <Button variant="default" className="btn solid" id="fsave" type="submit">{editIdx >= 0 ? "Save changes" : "Add product"}</Button>
             {editIdx >= 0 && (
-              <button className="btn shr" id="fcan" type="button" style={{ width: "auto", margin: 0 }} onClick={resetForm}>
+              <Button variant="outline" className="btn shr" id="fcan" type="button" style={{ width: "auto", margin: 0 }} onClick={resetForm}>
                 Cancel edit
-              </button>
+              </Button>
             )}
           </div>
         </form>
@@ -206,10 +223,10 @@ export default function AdminModal() {
                 <b>{x.n}</b>
                 <small>{x.cat}, {money(+x.p)}{x.st === undefined ? "" : ", " + x.st + " in stock"}</small>
               </div>
-              <button type="button" className="rst" onClick={() => onListClick(x, k, "edit")}>Edit</button>
-              <button type="button" className="rst" onClick={() => onListClick(x, k, "delete")}>
+              <Button type="button" variant="outline" size="sm" className="rst" onClick={() => onListClick(x, k, "edit")}>Edit</Button>
+              <Button type="button" variant="outline" size="sm" className="rst" onClick={() => onListClick(x, k, "delete")}>
                 {armIdx === k ? "Tap again" : "Delete"}
-              </button>
+              </Button>
             </div>
           )) : (
             <p className="lead">No products yet. Add your first product above.</p>
@@ -218,23 +235,31 @@ export default function AdminModal() {
         <details className="set">
           <summary>Shop settings (WhatsApp, email, promo code, delivery)</summary>
           <div className="sg">
-            <input id="sp1" placeholder="WhatsApp number, e.g. 0775618752" aria-label="WhatsApp number" value={shop.phone} onChange={e => setShop(s => ({ ...s, phone: e.target.value }))} />
-            <input id="sp2" type="email" placeholder="Email" aria-label="Email" value={shop.email} onChange={e => setShop(s => ({ ...s, email: e.target.value }))} />
-            <input id="sp3" placeholder="Facebook page link" aria-label="Facebook link" value={shop.facebook} onChange={e => setShop(s => ({ ...s, facebook: e.target.value }))} />
-            <input id="sp4" placeholder="Opening hours" aria-label="Opening hours" value={shop.hours} onChange={e => setShop(s => ({ ...s, hours: e.target.value }))} />
-            <input id="sp5" placeholder="Promo code" aria-label="Promo code" value={shop.promo} onChange={e => setShop(s => ({ ...s, promo: e.target.value }))} />
-            <input id="sp6" type="number" min="0" max="90" placeholder="Promo discount %" aria-label="Promo discount percent" value={shop.pct} onChange={e => setShop(s => ({ ...s, pct: e.target.value }))} />
-            <input id="sp7" type="number" min="0" placeholder="Delivery fee (LKR)" aria-label="Delivery fee" value={shop.fee} onChange={e => setShop(s => ({ ...s, fee: e.target.value }))} />
-            <input id="sp8" type="number" min="0" max="90" placeholder="Free delivery over (LKR)" aria-label="Free delivery threshold" value={shop.free} onChange={e => setShop(s => ({ ...s, free: e.target.value }))} />
+            <Label htmlFor="sp1" className="sr-only">WhatsApp number</Label>
+            <Input id="sp1" placeholder="WhatsApp number, e.g. 0775618752" value={shop.phone} onChange={e => setShop(s => ({ ...s, phone: e.target.value }))} />
+            <Label htmlFor="sp2" className="sr-only">Email</Label>
+            <Input id="sp2" type="email" placeholder="Email" value={shop.email} onChange={e => setShop(s => ({ ...s, email: e.target.value }))} />
+            <Label htmlFor="sp3" className="sr-only">Facebook link</Label>
+            <Input id="sp3" placeholder="Facebook page link" value={shop.facebook} onChange={e => setShop(s => ({ ...s, facebook: e.target.value }))} />
+            <Label htmlFor="sp4" className="sr-only">Opening hours</Label>
+            <Input id="sp4" placeholder="Opening hours" value={shop.hours} onChange={e => setShop(s => ({ ...s, hours: e.target.value }))} />
+            <Label htmlFor="sp5" className="sr-only">Promo code</Label>
+            <Input id="sp5" placeholder="Promo code" value={shop.promo} onChange={e => setShop(s => ({ ...s, promo: e.target.value }))} />
+            <Label htmlFor="sp6" className="sr-only">Promo discount percent</Label>
+            <Input id="sp6" type="number" min="0" max="90" placeholder="Promo discount %" value={shop.pct} onChange={e => setShop(s => ({ ...s, pct: e.target.value }))} />
+            <Label htmlFor="sp7" className="sr-only">Delivery fee</Label>
+            <Input id="sp7" type="number" min="0" placeholder="Delivery fee (LKR)" value={shop.fee} onChange={e => setShop(s => ({ ...s, fee: e.target.value }))} />
+            <Label htmlFor="sp8" className="sr-only">Free delivery threshold</Label>
+            <Input id="sp8" type="number" min="0" placeholder="Free delivery over (LKR)" value={shop.free} onChange={e => setShop(s => ({ ...s, free: e.target.value }))} />
           </div>
         </details>
         <div className="pa">
-          <button className="btn solid" id="pub" type="button" onClick={publish}>Publish changes</button>
+          <Button variant="default" className="btn solid" id="pub" type="button" onClick={publish}>Publish changes</Button>
           <span id="ps" aria-live="polite">
             {status || (dirty ? "Unsaved changes. Press Publish to make them live." : "")}
           </span>
         </div>
-      </div>
-    </>
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -24,7 +24,7 @@ export const CMAP: Record<string, string> = {
 };
 
 export const PALETTES: [string, string[]][] = [
-  ["Royal Navy & Gold", ["#07143f", "#10245f", "#030b29", "#29427f", "#cbd8f7", "#79a9ff", "#f3bd55", "#171000"]],
+  ["Sky Blue & Gold", ["#2b6cd0", "#1f5cb8", "#17457f", "#6ea8ec", "#dbeafe", "#8fc0f5", "#f3bd55", "#171000"]],
   ["Obsidian & Champagne", ["#121318", "#1e2029", "#090a0d", "#383c4d", "#d6dae8", "#9fb3ff", "#e8c068", "#161100"]],
   ["Emerald & Warm Sand", ["#082922", "#103d33", "#041713", "#285e52", "#c8e6df", "#6ee7b7", "#f0be59", "#171100"]],
   ["Burgundy & Amber", ["#2b0914", "#451021", "#18040b", "#6e223b", "#f2ccd8", "#ff8fb1", "#f5bd58", "#1a1000"]],

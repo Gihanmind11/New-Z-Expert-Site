@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import HeroCanvas from "./HeroCanvas";
 import { HeroLogo } from "@/lib/icons";
+import { Button } from "@/components/ui/button";
 import { useStore } from "./StoreProvider";
 
 const pad = (v: number) => String(v).padStart(2, "0");
@@ -62,8 +63,8 @@ export default function Hero() {
             <h1>Much better, <span className="gt">forever.</span></h1>
             <p>Clothing made to look sharp today and hold up for years. Clean cuts, breathable combed fabrics, custom DTF prints and fair prices—delivered island-wide with Cash on Delivery.</p>
             <div className="btns">
-              <a className="btn solid" href="#shop">Shop the collection</a>
-              <a className="btn ghost" href="#custom-dtf">Custom DTF Print</a>
+              <Button asChild variant="default" className="btn solid"><a href="#shop">Shop the collection</a></Button>
+              <Button asChild variant="outline" className="btn ghost"><a href="#custom-dtf">Custom DTF Print</a></Button>
             </div>
             <div className="hero-metrics">
               <div><b>4.8 ★</b><span>Verified buyer rating</span></div>
@@ -103,7 +104,7 @@ export default function Hero() {
             <p>
               Up to 23% off selected styles. Extra <span id="vpct">{Math.round(cfg.promoPct * 100)}%</span> off with code{" "}
               <b id="vc">{cfg.promo}</b>{" "}
-              <button type="button" className="vcb" id="vcb" onClick={copyCode}>Copy</button>
+              <Button type="button" variant="secondary" size="sm" className="vcb" id="vcb" onClick={copyCode}>Copy</Button>
             </p>
           </div>
           <div className="cdw">
@@ -111,8 +112,8 @@ export default function Hero() {
             <div className="cd"><b id="ch">{h}</b><b id="cmn">{m}</b><b id="csc">{s}</b></div>
           </div>
           <div className="fb2">
-            <a className="btn" href="#shop" id="fdeal" onClick={() => setSort("off")}>Shop flash deals</a>
-            <button className="btn" id="spo" type="button" onClick={() => setSpinOpen(true)}>Spin and win</button>
+            <Button asChild variant="default" className="btn"><a href="#shop" id="fdeal" onClick={() => setSort("off")}>Shop flash deals</a></Button>
+            <Button variant="default" className="btn" id="spo" type="button" onClick={() => setSpinOpen(true)}>Spin and win</Button>
           </div>
         </div>
       </section>

@@ -5,6 +5,10 @@ import { SPIN_PRIZES } from "@/lib/data";
 import { ProductIcon } from "@/lib/icons";
 import type { Product } from "@/lib/types";
 import { burst, bumpCartBadge, money } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useStore } from "./StoreProvider";
 
 /* ---------------- Quick view ---------------- */
@@ -39,10 +43,9 @@ function QuickViewBody({ product }: { product: Product }) {
   };
 
   return (
-    <>
-      <div className="scrim" id="qs" onClick={() => setQuick(null)} />
-      <div className="modal" id="qv" role="dialog" aria-modal="true" aria-label="Product details">
-        <button className="x" id="qx" type="button" aria-label="Close" onClick={() => setQuick(null)}>&times;</button>
+    <Dialog open onOpenChange={o => { if (!o) setQuick(null); }}>
+      <DialogContent className="modal" aria-describedby={undefined}>
+        <Button className="x" id="qx" type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setQuick(null)}>&times;</Button>
         <div className="mg">
           <div className="pic" id="qp">
             {product.img ? (
@@ -53,7 +56,7 @@ function QuickViewBody({ product }: { product: Product }) {
             )}
           </div>
           <div>
-            <h3 id="qn">{product.n}</h3>
+            <DialogTitle className="dlg-title" id="qn">{product.n}</DialogTitle>
             <div className="price" id="qpr">{money(+product.p)}</div>
             <p id="qd">{product.d}. Designed for all-day comfort.</p>
             <ul>
@@ -65,8 +68,8 @@ function QuickViewBody({ product }: { product: Product }) {
               <div className="rec" id="rec">
                 <b>Find my size</b>
                 <div className="rr">
-                  <input id="rh" type="number" inputMode="numeric" placeholder="Height (cm)" aria-label="Height in centimetres" value={h} onChange={e => setH(e.target.value)} />
-                  <input id="rw" type="number" inputMode="numeric" placeholder="Weight (kg)" aria-label="Weight in kilograms" value={w} onChange={e => setW(e.target.value)} />
+                  <Input id="rh" type="number" inputMode="numeric" placeholder="Height (cm)" aria-label="Height in centimetres" value={h} onChange={e => setH(e.target.value)} />
+                  <Input id="rw" type="number" inputMode="numeric" placeholder="Weight (kg)" aria-label="Weight in kilograms" value={w} onChange={e => setW(e.target.value)} />
                 </div>
                 <div id="rs">{suggest()}</div>
               </div>
@@ -77,31 +80,24 @@ function QuickViewBody({ product }: { product: Product }) {
                 {rows.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}
               </tbody>
             </table>
-            <button className="btn solid" id="qa" type="button" style={{ width: "100%" }} onClick={() => add(false)}>Add to cart</button>
-            <button className="btn" id="qb" type="button" onClick={() => add(true)}>Buy now</button>
-            <button
-              className="btn shr" id="qsh" type="button"
+            <Button variant="default" className="btn solid" id="qa" type="button" style={{ width: "100%" }} onClick={() => add(false)}>Add to cart</Button>
+            <Button variant="default" className="btn" id="qb" type="button" onClick={() => add(true)}>Buy now</Button>
+            <Button
+              variant="outline" className="btn shr" id="qsh" type="button"
               onClick={() => share(product.n + " | Z-Expert Clothing", `Look at ${product.n} (${money(+product.p)}) from Z-Expert Clothing.`)}
             >
               Share
-            </button>
+            </Button>
           </div>
         </div>
-      </div>
-    </>
+      </DialogContent>
+    </Dialog>
   );
 }
 
 export function QuickView() {
   const { quick } = useStore();
-  if (!quick) {
-    return (
-      <>
-        <div className="scrim" id="qs" hidden />
-        <div className="modal" id="qv" role="dialog" aria-modal="true" aria-label="Product details" hidden />
-      </>
-    );
-  }
+  if (!quick) return null;
   return <QuickViewBody key={quick.n} product={quick} />;
 }
 
@@ -120,11 +116,10 @@ export function CompareModal() {
     ["Stock", p => (p.st === undefined || (p.st as unknown) === "" ? 99 : +p.st) + " left"],
   ];
   return (
-    <>
-      <div className="scrim" id="ms" hidden={!compareOpen} onClick={() => setCompareOpen(false)} />
-      <div className="modal" id="cm" role="dialog" aria-modal="true" aria-label="Compare products" hidden={!compareOpen}>
-        <button className="x" data-x type="button" aria-label="Close" onClick={() => setCompareOpen(false)}>&times;</button>
-        <h3 style={{ margin: "0 0 12px" }}>Compare products</h3>
+    <Dialog open={compareOpen} onOpenChange={setCompareOpen}>
+      <DialogContent className="modal" aria-describedby={undefined}>
+        <Button className="x" data-x type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setCompareOpen(false)}>&times;</Button>
+        <DialogTitle style={{ margin: "0 0 12px" }}>Compare products</DialogTitle>
         <div style={{ overflowX: "auto" }}>
           <table id="ct">
             <tbody>
@@ -135,8 +130,8 @@ export function CompareModal() {
             </tbody>
           </table>
         </div>
-      </div>
-    </>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -187,11 +182,10 @@ export function SpinModal() {
   };
 
   return (
-    <>
-      <div className="scrim" id="sps" hidden={!spinOpen} onClick={() => setSpinOpen(false)} />
-      <div className="modal spin" id="sp" role="dialog" aria-modal="true" aria-label="Spin and win" hidden={!spinOpen}>
-        <button className="x" id="spx" type="button" aria-label="Close" onClick={() => setSpinOpen(false)}>&times;</button>
-        <h3>Spin and win</h3>
+    <Dialog open={spinOpen} onOpenChange={setSpinOpen}>
+      <DialogContent className="modal spin" aria-describedby={undefined}>
+        <Button className="x" id="spx" type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setSpinOpen(false)}>&times;</Button>
+        <DialogTitle className="dlg-title">Spin and win</DialogTitle>
         <p className="lead" style={{ margin: "6px 0 18px" }}>Everyone wins a discount. One spin per visitor.</p>
         <div className="wl">
           <i className="ptr" />
@@ -200,12 +194,12 @@ export function SpinModal() {
             <circle cx="150" cy="150" r="24" fill="var(--bg)" stroke="var(--amber)" strokeWidth="4" />
           </svg>
         </div>
-        <button className="btn solid" id="spgo" type="button" style={{ marginTop: 18 }} disabled={spinPrizeIdx !== null || spun} onClick={spin}>
+        <Button variant="default" className="btn solid" id="spgo" type="button" style={{ marginTop: 18 }} disabled={spinPrizeIdx !== null || spun} onClick={spin}>
           Spin now
-        </button>
+        </Button>
         <p id="spr" aria-live="polite" style={{ fontWeight: 700, margin: "14px 0 0" }}>{result}</p>
-      </div>
-    </>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -260,21 +254,20 @@ export function AiStylistModal() {
   };
 
   return (
-    <>
-      <div className="scrim" id="ms-ai" hidden={!aiOpen} onClick={() => setAiOpen(false)} />
-      <div className="modal spin" id="ai" role="dialog" aria-modal="true" aria-label="AI stylist" hidden={!aiOpen}>
-        <button className="x" data-x type="button" aria-label="Close" onClick={() => setAiOpen(false)}>&times;</button>
-        <h3>AI stylist</h3>
+    <Dialog open={aiOpen} onOpenChange={setAiOpen}>
+      <DialogContent className="modal spin" aria-describedby={undefined}>
+        <Button className="x" data-x type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setAiOpen(false)}>&times;</Button>
+        <DialogTitle className="dlg-title">AI stylist</DialogTitle>
         <p className="lead" style={{ margin: "6px 0 14px" }}>Tell me the occasion, your budget and who it is for. I will pick from our collection.</p>
-        <textarea
+        <Textarea
           id="aq" rows={3} placeholder="e.g. A smart casual outfit for a wedding, budget LKR 8,000"
           aria-label="Describe what you need" value={q} onChange={e => setQ(e.target.value)}
         />
-        <button className="btn solid" id="ago" type="button" style={{ marginTop: 12, width: "100%" }} onClick={ask}>
+        <Button variant="default" className="btn solid" id="ago" type="button" style={{ marginTop: 12, width: "100%" }} onClick={ask}>
           Ask the stylist
-        </button>
+        </Button>
         <div id="ao" aria-live="polite" style={{ textAlign: "left", marginTop: 14, whiteSpace: "pre-wrap" }}>{out}</div>
-      </div>
-    </>
+      </DialogContent>
+    </Dialog>
   );
 }
