@@ -47,7 +47,6 @@ export function DtfSection() {
         <div className="dtf-grid">
           <div>
             <span className="hero-badge" style={{ marginBottom: 12 }}><i /> Custom Apparel &amp; DTF Lab</span>
-            <p className="sec-index"><b>04</b> Custom print lab</p>
             <h2>Design your own custom T-shirt</h2>
             <p className="lead">
               Need custom DTF printed tees for your brand, crew, event, or personal style? Preview your tee colour, print placement (A3 full front or A6 chest logo), and send your mockup straight to WhatsApp.
@@ -167,7 +166,6 @@ export function TrackSection() {
       <div className="wrap">
         <div className="track-box">
           <div>
-            <p className="sec-index"><b>09</b> Delivery &amp; tracking</p>
             <h2 style={{ fontSize: "clamp(24px,3.2vw,34px)" }}>Island-wide delivery &amp; tracking</h2>
             <p className="lead" style={{ marginBottom: 10 }}>
               Dispatched daily from Southern Province with trusted courier partners across all 25 districts.

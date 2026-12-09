@@ -178,7 +178,6 @@ export default function Shop() {
   return (
     <section id="shop">
       <div className="wrap">
-        <p className="sec-index"><b>02</b> The catalogue</p>
         <h2>Shop the collection</h2>
         <p className="lead">Choose a category, pick your size and colour, then add items to your cart.</p>
         <Button variant="default" className="btn solid" id="aib" type="button" style={{ marginBottom: 18 }} onClick={() => setAiOpen(true)}>
