@@ -1,0 +1,324 @@
+{
+ "settings": {},
+ "products": [
+  {
+   "n": "Classic Crew T-Shirt",
+   "cat": "men",
+   "d": "220 GSM combed cotton, regular fit",
+   "p": 2490,
+   "o": 2990,
+   "r": 4.8,
+   "rv": 142,
+   "sd": "1.4k",
+   "st": 24,
+   "ic": "shirt",
+   "nw": 1,
+   "sz": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "cl": [
+    "Navy",
+    "White",
+    "Black",
+    "Sand"
+   ]
+  },
+  {
+   "n": "Z-Expert Signature Oversized Tee",
+   "cat": "men",
+   "d": "Heavyweight streetwear cotton, DTF print",
+   "p": 3190,
+   "o": 3890,
+   "r": 4.9,
+   "rv": 185,
+   "sd": "1.8k",
+   "st": 15,
+   "ic": "shirt",
+   "nw": 1,
+   "sz": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "cl": [
+    "Black",
+    "Navy",
+    "Olive",
+    "Beige"
+   ]
+  },
+  {
+   "n": "Everyday Pique Polo",
+   "cat": "men",
+   "d": "Breathable pique cotton, smart casual",
+   "p": 3290,
+   "o": 3990,
+   "r": 4.7,
+   "rv": 98,
+   "sd": "920",
+   "st": 7,
+   "ic": "shirt",
+   "sz": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "cl": [
+    "Navy",
+    "Maroon",
+    "White",
+    "Grey"
+   ]
+  },
+  {
+   "n": "Essential Streetwear Hoodie",
+   "cat": "men",
+   "d": "Soft fleece lining, relaxed unisex fit",
+   "p": 4890,
+   "o": 5990,
+   "r": 4.9,
+   "rv": 114,
+   "sd": "780",
+   "st": 8,
+   "ic": "hoodie",
+   "nw": 1,
+   "sz": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "cl": [
+    "Black",
+    "Navy",
+    "Grey",
+    "Olive"
+   ]
+  },
+  {
+   "n": "Slim Stretch Chino Pants",
+   "cat": "men",
+   "d": "Flexible stretch twill, tapered leg",
+   "p": 4990,
+   "o": 5990,
+   "r": 4.8,
+   "rv": 210,
+   "sd": "2.1k",
+   "st": 18,
+   "ic": "pants",
+   "sz": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "cl": [
+    "Sand",
+    "Navy",
+    "Black",
+    "Olive"
+   ]
+  },
+  {
+   "n": "Relaxed Linen Blend Shirt",
+   "cat": "men",
+   "d": "Airy tropical linen-cotton blend",
+   "p": 4290,
+   "o": 5290,
+   "r": 4.6,
+   "rv": 74,
+   "sd": "610",
+   "st": 12,
+   "ic": "shirt",
+   "sz": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "cl": [
+    "White",
+    "Blue",
+    "Sand",
+    "Olive"
+   ]
+  },
+  {
+   "n": "Soft Cotton Draped Blouse",
+   "cat": "women",
+   "d": "Lightweight breathable weave, relaxed drape",
+   "p": 3490,
+   "o": 4290,
+   "r": 4.8,
+   "rv": 94,
+   "sd": "810",
+   "st": 6,
+   "ic": "shirt",
+   "sz": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "cl": [
+    "White",
+    "Pink",
+    "Navy",
+    "Beige"
+   ]
+  },
+  {
+   "n": "Summer Breeze Midi Dress",
+   "cat": "women",
+   "d": "Flowy knee-length cut with side pockets",
+   "p": 5490,
+   "o": 6990,
+   "r": 4.9,
+   "rv": 176,
+   "sd": "1.5k",
+   "st": 9,
+   "ic": "dress",
+   "nw": 1,
+   "sz": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "cl": [
+    "Navy",
+    "Maroon",
+    "Sand",
+    "Olive"
+   ]
+  },
+  {
+   "n": "High-Rise Tailored Trousers",
+   "cat": "women",
+   "d": "Structured crease-resistant drape",
+   "p": 4790,
+   "o": 5990,
+   "r": 4.7,
+   "rv": 68,
+   "sd": "490",
+   "st": 15,
+   "ic": "pants",
+   "nw": 1,
+   "sz": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "cl": [
+    "Black",
+    "Beige",
+    "Navy",
+    "Brown"
+   ]
+  },
+  {
+   "n": "Kids Stretch Denim Cargo Shorts",
+   "cat": "kids",
+   "d": "Durable soft-stretch denim with utility pockets (Ages 1-8)",
+   "p": 1990,
+   "o": 2490,
+   "r": 4.9,
+   "rv": 164,
+   "sd": "1.3k",
+   "st": 14,
+   "ic": "shorts",
+   "nw": 1,
+   "sz": [
+    "1-2Y",
+    "3-4Y",
+    "5-6Y",
+    "7-8Y"
+   ],
+   "cl": [
+    "Blue",
+    "Navy",
+    "Black",
+    "Grey"
+   ]
+  },
+  {
+   "n": "Kids Soft Corduroy Shorts",
+   "cat": "kids",
+   "d": "Fine-wale cotton corduroy, elastic comfort waist",
+   "p": 1890,
+   "o": 2390,
+   "r": 4.8,
+   "rv": 112,
+   "sd": "890",
+   "st": 8,
+   "ic": "shorts",
+   "nw": 1,
+   "sz": [
+    "1-2Y",
+    "3-4Y",
+    "5-6Y",
+    "7-8Y"
+   ],
+   "cl": [
+    "Sand",
+    "Brown",
+    "Olive",
+    "Navy"
+   ]
+  },
+  {
+   "n": "Kids Play Cotton T-Shirt",
+   "cat": "kids",
+   "d": "100% ring-spun cotton, gentle on skin",
+   "p": 1690,
+   "o": 2190,
+   "r": 4.8,
+   "rv": 142,
+   "sd": "1.1k",
+   "st": 30,
+   "ic": "shirt",
+   "sz": [
+    "1-2Y",
+    "3-4Y",
+    "5-6Y",
+    "7-8Y"
+   ],
+   "cl": [
+    "Yellow",
+    "White",
+    "Blue",
+    "Red"
+   ]
+  },
+  {
+   "n": "Kids Everyday Fleece Joggers",
+   "cat": "kids",
+   "d": "Reinforced knees, cuffed ankle fit",
+   "p": 2290,
+   "o": 2890,
+   "r": 4.7,
+   "rv": 79,
+   "sd": "650",
+   "st": 7,
+   "ic": "pants",
+   "sz": [
+    "1-2Y",
+    "3-4Y",
+    "5-6Y",
+    "7-8Y"
+   ],
+   "cl": [
+    "Navy",
+    "Grey",
+    "Black",
+    "Olive"
+   ]
+  }
+ ]
+}
