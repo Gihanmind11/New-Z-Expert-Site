@@ -59,7 +59,7 @@ export default function Hero() {
         <HeroCanvas />
         <div className="wrap">
           <div>
-            <div className="hero-badge"><i /> Sri Lanka&apos;s Everyday Essentials &bull; 2026 Collection</div>
+            <div className="hero-badge"><i /> Everyday essentials, made in Sri Lanka</div>
             <h1>Much better, <span className="gt">forever.</span></h1>
             <p>Clothing made to look sharp today and hold up for years. Clean cuts, breathable combed fabrics, custom DTF prints and fair prices—delivered island-wide with Cash on Delivery.</p>
             <div className="btns">

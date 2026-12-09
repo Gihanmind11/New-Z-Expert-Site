@@ -590,3 +590,18 @@ footer a{padding-top:9px;padding-bottom:9px}
 .faq-trigger{font-size:17px;font-weight:600;padding:18px 0;min-height:44px;text-align:left}
 .faq-trigger:hover{text-decoration:none}
 .faq-content p{color:var(--mute);margin:0;max-width:68ch;line-height:1.7}
+
+/* === DESIGN ENHANCEMENT (frontend-design skill pass) === */
+body{font-family:var(--font-sans),Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.chip,.tb,.dtf-pill,.btn,.rst,.sz button{font-family:var(--font-sans),Inter,sans-serif}
+.hero h1,section h2,.tile h3,.bcard h3,.cols>div h3,.about .box,.hero-metrics b,.tbadge b{font-family:var(--font-display),Georgia,serif}
+.gt{font-style:italic}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.hero-badge{text-transform:none;letter-spacing:.02em;font-weight:600}
+section h2::after{background:linear-gradient(90deg,var(--amber),#5b97e6)}
+.pic::before{content:"Z";position:absolute;right:6%;bottom:-14%;font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:600;font-size:7.5rem;line-height:1;color:rgba(23,58,99,.08);pointer-events:none}
+.btn:active{transform:translateY(0) scale(.98)}
+::selection{background:var(--amber);color:#171000}
+html{scrollbar-width:thin;scrollbar-color:#8fc0f5 transparent}
+.rv2{transform:translateY(16px);transition-duration:.6s}

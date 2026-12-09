@@ -162,7 +162,7 @@ export function SpinModal() {
       <g key={i}>
         <path d={`M150 150L${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}Z`} fill={f} stroke="var(--ice)" strokeWidth="2" />
         <text x="150" y="60" transform={`rotate(${i * 60 + 30} 150 150)`} textAnchor="middle"
-          fontSize={q[0].length > 8 ? 12 : 15} fontWeight="800" fill={t} fontFamily="Montserrat,sans-serif">
+          fontSize={q[0].length > 8 ? 12 : 15} fontWeight="800" fill={t} fontFamily="Manrope,sans-serif">
           {q[0]}
         </text>
       </g>
