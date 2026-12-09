@@ -11,6 +11,7 @@ import Header from "./Header";
 import Hero from "./Hero";
 import { AiStylistModal, CompareModal, QuickView, SpinModal } from "./Modals";
 import Shop from "./Shop";
+import SizeGuide from "./SizeGuide";
 import {
   Bundles, Collections, Contact, Faq, Footer, Reviews, Wholesale, WhyAbout,
 } from "./Sections";
@@ -46,6 +47,7 @@ export default function Storefront() {
         <Reveal><WhyAbout /></Reveal>
         <Reveal><Wholesale /></Reveal>
         <Reveal><Reviews /></Reveal>
+        <Reveal><SizeGuide /></Reveal>
         <Reveal><TrackSection /></Reveal>
         <Reveal><Faq /></Reveal>
         <Reveal><Contact /></Reveal>

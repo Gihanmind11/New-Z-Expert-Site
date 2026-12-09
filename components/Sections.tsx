@@ -31,12 +31,14 @@ export function Collections() {
   return (
     <section id="collections" style={{ paddingBottom: 0 }}>
       <div className="wrap">
+        <p className="sec-index"><b>01</b> Collections</p>
         <h2>Shop by collection</h2>
         <p className="lead">Find your fit in three clear categories.</p>
         <div className="tiles">
-          {TILES.map(([f, title, sub]) => (
+          {TILES.map(([f, title, sub], i) => (
             <a key={f} className="tile" href="#shop" data-f={f} onClick={e => go(e, f)}>
               <PlainMark />
+              <span className="tile-index">0{i + 1}</span>
               <h3>{title}</h3>
               <span>{sub}</span>
             </a>
@@ -54,6 +56,7 @@ export function Bundles() {
   return (
     <section id="bundles" style={{ paddingTop: 24 }}>
       <div className="wrap">
+        <p className="sec-index"><b>03</b> Outfit sets</p>
         <h2>Curated outfit sets</h2>
         <p className="lead">Save more when you bundle complete everyday looks—ready to add to your cart in one tap.</p>
         <div className="bundles">
@@ -98,6 +101,7 @@ export function WhyAbout() {
     <>
       <section className="why" id="why">
         <div className="wrap">
+          <p className="sec-index"><b>05</b> Why Z-Expert</p>
           <h2>Why customers choose Z-Expert</h2>
           <p className="lead">Simple promises we keep with every order.</p>
           <div className="cols">
@@ -146,6 +150,7 @@ export function Wholesale() {
     <section id="wholesale">
       <div className="wrap bulk">
         <div>
+          <p className="sec-index"><b>06</b> Bulk orders</p>
           <h2>Wholesale and bulk orders</h2>
           <p className="lead">Buying for a shop, school, team or event? Get tiered prices and a quote within one working day.</p>
           <div className="tiers">
@@ -191,6 +196,7 @@ export function Reviews() {
   return (
     <section className="why" id="reviews">
       <div className="wrap">
+        <p className="sec-index"><b>07</b> Customer words</p>
         <h2>What customers say</h2>
         <p className="lead">Sample reviews. Replace them with real feedback from your customers.</p>
         <div className="quotes">
@@ -228,6 +234,7 @@ export function Faq() {
   return (
     <section id="faq">
       <div className="wrap faq">
+        <p className="sec-index"><b>10</b> Questions</p>
         <h2>Questions, answered</h2>
         <p className="lead">Everything you need to know before you order.</p>
         <Accordion type="single" collapsible>
@@ -266,6 +273,7 @@ export function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="wrap">
+        <p className="sec-index"><b>11</b> Get in touch</p>
         <h2>Order or ask us anything</h2>
         <p className="lead">Send your order details and we will reply with total price and delivery time.</p>
         <div className="cgrid">
@@ -304,6 +312,7 @@ export function Footer() {
   const { cfg, share } = useStore();
   return (
     <footer>
+      <div className="footer-giant" aria-hidden="true">Much better, forever.</div>
       <div className="wrap fcols">
         <div>
           <div className="brand" style={{ color: "#fff" }}>
