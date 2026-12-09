@@ -52,7 +52,7 @@ function ProductCard({ product }: { product: Product }) {
         </button>
         {product.img ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={product.img} alt={product.n} loading="lazy" />
+          <img src={product.img} alt={product.n} loading="lazy" decoding="async" />
         ) : (
           <ProductIcon icon={product.ic} />
         )}

@@ -47,7 +47,7 @@ function QuickViewBody({ product }: { product: Product }) {
           <div className="pic" id="qp">
             {product.img ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.img} alt={product.n} />
+              <img src={product.img} alt={product.n} decoding="async" />
             ) : (
               <ProductIcon icon={product.ic} />
             )}

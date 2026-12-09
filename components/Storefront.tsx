@@ -12,10 +12,8 @@ import Shop from "./Shop";
 import {
   Bundles, Collections, Contact, Faq, Footer, Reviews, Wholesale, WhyAbout,
 } from "./Sections";
-import { useStore } from "./StoreProvider";
 
 export default function Storefront() {
-  const { cfg } = useStore();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -35,7 +33,6 @@ export default function Storefront() {
       <div id="prog" style={{ width: progress + "%" }} />
       <div className="bar">
         Shop clothing for men, women and kids. Contact us on WhatsApp to confirm delivery and payment options.
-        {" "}WhatsApp: <a href={`https://wa.me/${cfg.phone}`} target="_blank" rel="noopener">+{cfg.phone}</a>
       </div>
       <Header />
       <main id="top">
