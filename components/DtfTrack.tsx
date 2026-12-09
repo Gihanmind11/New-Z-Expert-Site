@@ -10,7 +10,7 @@ import { useStore } from "./StoreProvider";
 const GARMENT_COLOURS = [
   { name: "Midnight Black", col: "#111625", tc: "#f3bd55" },
   { name: "Royal Navy", col: "#0c2266", tc: "#ffffff" },
-  { name: "Crisp White", col: "#f4f7fc", tc: "#173a63" },
+  { name: "Crisp White", col: "#f4f7fc", tc: "#07143f" },
   { name: "Olive Green", col: "#55663b", tc: "#f3bd55" },
 ] as const;
 

@@ -30,7 +30,7 @@ export function PlainMark({ className }: { className?: string }) {
 export function BrandMark() {
   return (
     <svg className="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Z-Expert monogram">
-      <rect x="2" y="2" width="60" height="60" rx="16" fill="#1f5cb8" stroke="#f3bd55" strokeWidth="2" />
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="#10245f" stroke="#f3bd55" strokeWidth="2" />
       <path d="M17 16h31L26 48h22v7H11l22-32H17z" fill="#f3bd55" />
       <path d="M48 16h7v7h-7zM38 31h17v7H38z" fill="#eef3fb" />
     </svg>
@@ -56,7 +56,7 @@ export function HeroLogo() {
           <stop offset="1" stopColor="#c89131" />
         </linearGradient>
       </defs>
-      <rect x="8" y="8" width="404" height="204" rx="32" fill="#1f5cb8" stroke="#f3bd55" strokeWidth="3" />
+      <rect x="8" y="8" width="404" height="204" rx="32" fill="#0b1a4f" stroke="#f3bd55" strokeWidth="3" />
       <path d="M28 28h106l-83 120h83v38H13l84-120H28z" fill="url(#ze-gold)" transform="translate(8 4) scale(.92)" />
       <text x="198" y="78" fill="#ffffff" fontFamily="Georgia,serif" fontSize="30" fontWeight="700" letterSpacing="2">Z-EXPERT</text>
       <path d="M198 94h185" stroke="#f3bd55" strokeWidth="4" />
