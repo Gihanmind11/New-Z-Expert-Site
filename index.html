@@ -26,6 +26,12 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;font-size:14px}
 .brand svg{width:38px;height:auto}
+.brand-mark{width:44px;height:44px;flex:none;overflow:visible;filter:drop-shadow(0 7px 12px rgba(243,189,85,.16))}
+.brand-copy{display:flex;flex-direction:column;line-height:1;gap:5px}
+.brand-copy strong{font-size:16px;letter-spacing:.16em}
+.brand-copy small{font-size:8px;font-weight:700;letter-spacing:.32em;color:#f3bd55}
+.hero-logo{width:min(410px,100%);height:auto;justify-self:center;filter:drop-shadow(0 24px 50px rgba(0,0,0,.32))}
+.brand .brand-mark{width:40px;height:40px}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
 nav a:hover{color:var(--accent)}
 .menu{display:none;background:none;border:1px solid var(--edge);color:#fff;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
@@ -369,6 +375,114 @@ footer{background:#030b29;color:#cbd8f7}footer b{color:#fff}footer .copy{border-
  .hero-float{display:none}
  .live-pop{display:none}
 }
+
+/* === RESPONSIVE — ALL DEVICES, NO OVERLAP (320px → wide desktop) === */
+/* Safety guards: nothing can force horizontal scroll or blow out a grid/flex track */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+input,select,textarea{min-width:0}
+.grid>*,.cols>*,.tiles>*,.bundles>*,.quotes>*,.trust-strip>*,.tiers>*,.zones>*,.hero-metrics>div,.fcols>*{min-width:0}
+.info h3,.pn b,.links span,.zone span,.tile span,.bitems li,.step{overflow-wrap:break-word}
+.wrap{padding-left:clamp(14px,4vw,22px);padding-right:clamp(14px,4vw,22px)}
+.pm{max-width:calc(100vw - 24px)}
+#toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
+
+/* Tablet ≤1024px: hamburger nav (was squeezed between 821–1024px), fluid multi-col sections */
+@media(max-width:1024px){
+ .menu{display:block;margin-left:auto;margin-right:8px}
+ nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);flex-direction:column;padding:18px 22px;gap:14px;font-size:15px;box-shadow:0 18px 36px rgba(0,0,0,.35);border-top:1px solid var(--edge);z-index:30}
+ nav ul.open{display:flex}
+ nav ul a{display:block;padding:6px 0}
+ .nav{gap:10px}
+ .hero-float{display:none}
+ .hero .wrap{gap:28px}
+ footer .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+ .bundles{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+ .tiers div{padding:14px 10px}
+ .tiers b{font-size:14px}
+ .tiers span{font-size:12px}
+}
+
+/* ≤820px: prevent iOS focus-zoom shifting layout, size modals/drawer for small screens */
+@media(max-width:820px){
+ input,select,textarea{font-size:16px}
+ .modal{padding:20px 16px}
+ .drawer{padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+ .ln>div:first-child{flex:1;min-width:0}
+ .qty{flex:none}
+ .x{width:44px;height:44px;top:4px;right:8px}
+ .cd b{min-width:48px}
+}
+
+/* Small phones ≤640px */
+@media(max-width:640px){
+ section{padding:50px 0}
+ .hero-badge{font-size:10px;letter-spacing:.05em;line-height:1.5;border-radius:14px;padding:6px 12px}
+ .hero-metrics{gap:10px}
+ .hero-metrics b{font-size:21px}
+ .hero-metrics span{font-size:11px;line-height:1.45}
+ .flash .fl{gap:14px}
+ .cd b{min-width:44px;font-size:18px;padding:7px 8px;margin-right:4px}
+ .about .box{font-size:22px;padding:28px 22px}
+ .track-box,.dtf-preview{padding:20px}
+ .toolbar>.rst{flex:1}
+ .dtf-opts>div[style]{grid-template-columns:1fr 1fr}
+}
+
+/* Phones ≤480px: compact header (brand mark only, both actions stay reachable), single-col stacks */
+@media(max-width:480px){
+ .brand{font-size:0;gap:8px}
+ .brand-mark,.brand .brand-mark{width:36px;height:36px}
+ .brand-copy{display:none}
+ .menu{margin-right:4px;padding:7px 10px;font-size:13px}
+ .tools{gap:6px}
+ .tb{padding:7px 9px;font-size:12px;min-height:38px}
+ .nav{gap:6px;height:62px}
+ .tiles{grid-template-columns:1fr}
+ .tile{min-height:140px;padding:20px}
+ .tile h3{font-size:26px}
+ footer .fcols{grid-template-columns:1fr;gap:24px}
+ .hero h1{font-size:clamp(38px,11vw,52px)}
+ .hero .btns{gap:10px}
+ .hero .btns .btn,.fb2 .btn{flex:1 1 100%;text-align:center}
+ .hero-metrics b{font-size:19px}
+ .hero-metrics span{font-size:10.5px}
+ .tiers{gap:8px}
+ .tiers div{padding:12px 10px}
+ .tiers b{font-size:14px}
+ .zones{grid-template-columns:1fr}
+ .trk-form{gap:8px}
+ .trk-form .btn{padding:12px 14px;flex:none}
+ .steps{font-size:10px}
+ .step i{width:19px;height:19px;line-height:19px;font-size:10px}
+ .bfoot{flex-wrap:wrap}
+ .qvb{font-size:12px;padding:7px}
+ .wa{padding:11px 16px;font-size:13px;right:12px}
+ .up{left:12px;width:40px;height:40px}
+ .cbar{font-size:13px;padding:12px 14px;flex-wrap:wrap;column-gap:12px;row-gap:2px}
+ .tee-stage{width:min(240px,100%);height:auto;aspect-ratio:1/1}
+ .tee-stage svg{width:min(200px,82%);height:auto}
+ .adm .pr{flex-wrap:wrap}
+ .adm .pn{flex:1 1 110px}
+ .filters{scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+}
+
+/* Tiny phones ≤380px: denser product cards */
+@media(max-width:380px){
+ .grid{gap:8px}
+ .info{padding:9px}
+ .info h3{font-size:13px}
+ .info small{font-size:12px}
+ .rt{font-size:12px}
+ .sz button{min-width:32px;min-height:34px;padding:3px 6px;font-size:11px}
+ .sw .c{width:24px;height:24px}
+ .info .btn.add{padding:9px 6px;font-size:12px;min-height:40px}
+ .pic{min-height:118px}
+ .hrt{width:32px;height:32px;font-size:17px}
+ .hero p{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -378,8 +492,12 @@ footer{background:#030b29;color:#cbd8f7}footer b{color:#fff}footer .copy{border-
 <header>
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="Z-Expert Clothing home">
-   <svg viewBox="0 0 330 200" fill="currentColor" aria-hidden="true"><path d="M40 0H242L75 165H330V200H0L170 35H40Z"/><path d="M262 0H330V35H228Z"/><path d="M163 83H330V117H163Z"/></svg>
-   Z-EXPERT
+   <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Z-Expert monogram">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#10245f" stroke="#f3bd55" stroke-width="2"/>
+    <path d="M17 16h31L26 48h22v7H11l22-32H17z" fill="#f3bd55"/>
+    <path d="M48 16h7v7h-7zM38 31h17v7H38z" fill="#eef3fb"/>
+   </svg>
+   <span class="brand-copy"><strong>Z-EXPERT</strong><small>CLOTHING</small></span>
   </a>
   <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
   <nav aria-label="Main"><ul id="links">
@@ -403,7 +521,17 @@ footer{background:#030b29;color:#cbd8f7}footer b{color:#fff}footer .copy{border-
   </div>
  </div>
  <div class="hero-card-wrap">
-  <svg class="mark" viewBox="0 0 330 200" fill="currentColor" role="img" aria-label="Z-Expert logo"><path d="M40 0H242L75 165H330V200H0L170 35H40Z"/><path d="M262 0H330V35H228Z"/><path d="M163 83H330V117H163Z"/></svg>
+  <svg class="hero-logo" viewBox="0 0 420 220" role="img" aria-label="Z-Expert Clothing logo">
+   <defs>
+    <linearGradient id="ze-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe09a"/><stop offset=".48" stop-color="#f3bd55"/><stop offset="1" stop-color="#c89131"/></linearGradient>
+   </defs>
+   <rect x="8" y="8" width="404" height="204" rx="32" fill="#0b1a4f" stroke="#f3bd55" stroke-width="3"/>
+   <path d="M28 28h106l-83 120h83v38H13l84-120H28z" fill="url(#ze-gold)" transform="translate(8 4) scale(.92)"/>
+   <text x="230" y="82" fill="#ffffff" font-family="Georgia,serif" font-size="54" font-weight="700" letter-spacing="8">Z-EXPERT</text>
+   <path d="M232 102h143" stroke="#f3bd55" stroke-width="4"/>
+   <text x="232" y="136" fill="#dce5ff" font-family="Montserrat,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="9">CLOTHING</text>
+   <text x="232" y="174" fill="#f3bd55" font-family="Georgia,serif" font-size="20" font-style="italic">Much better, forever.</text>
+  </svg>
   <div class="hero-float"><strong>Island-Wide COD</strong>Pay when your parcel arrives in Galle, Colombo, Kandy, Matara &amp; beyond.</div>
  </div>
 </div></div>
@@ -649,7 +777,7 @@ footer{background:#030b29;color:#cbd8f7}footer b{color:#fff}footer .copy{border-
 
 <footer>
  <div class="wrap fcols">
-  <div><div class="brand" style="color:#fff"><svg viewBox="0 0 330 200" fill="currentColor" aria-hidden="true"><path d="M40 0H242L75 165H330V200H0L170 35H40Z"/><path d="M262 0H330V35H228Z"/><path d="M163 83H330V117H163Z"/></svg>Z-EXPERT</div><p>Quality everyday clothing for men, women and kids. Much better, forever.</p></div>
+  <div><div class="brand" style="color:#fff"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#10245f" stroke="#f3bd55" stroke-width="2"/><path d="M17 16h31L26 48h22v7H11l22-32H17z" fill="#f3bd55"/><path d="M48 16h7v7h-7zM38 31h17v7H38z" fill="#eef3fb"/></svg><span class="brand-copy"><strong>Z-EXPERT</strong><small>CLOTHING</small></span></div><p>Quality everyday clothing for men, women and kids. Much better, forever.</p></div>
   <div><b>Shop</b><a href="#shop">All products</a><a href="#collections">Collections</a><a href="#reviews">Reviews</a></div>
   <div><b>Support</b><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#about">About us</a></div>
   <div><b>Follow</b><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/94775618752" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:hello@example.com">Email</a><a href="#" id="shf">Share this page</a></div>
