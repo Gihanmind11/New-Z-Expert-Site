@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import HeroCanvas from "./HeroCanvas";
 import { HeroLogo } from "@/lib/icons";
 import { useStore } from "./StoreProvider";
 
@@ -54,6 +55,7 @@ export default function Hero() {
       <div className="hero" ref={heroRef} onMouseMove={onMove} onMouseLeave={() => setTilt({ ry: 0, rx: 0 })}>
         <i className="blob b1" />
         <i className="blob b2" />
+        <HeroCanvas />
         <div className="wrap">
           <div>
             <div className="hero-badge"><i /> Sri Lanka&apos;s Everyday Essentials &bull; 2026 Collection</div>
@@ -71,6 +73,7 @@ export default function Hero() {
           </div>
           <div className="hero-card-wrap">
             <div style={{
+              width: "min(410px, 100%)",
               transform: `perspective(900px) rotateY(${tilt.ry}deg) rotateX(${tilt.rx}deg)`,
               transition: "transform .18s",
             }}>

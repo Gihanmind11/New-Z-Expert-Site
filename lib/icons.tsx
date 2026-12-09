@@ -58,10 +58,10 @@ export function HeroLogo() {
       </defs>
       <rect x="8" y="8" width="404" height="204" rx="32" fill="#0b1a4f" stroke="#f3bd55" strokeWidth="3" />
       <path d="M28 28h106l-83 120h83v38H13l84-120H28z" fill="url(#ze-gold)" transform="translate(8 4) scale(.92)" />
-      <text x="230" y="82" fill="#ffffff" fontFamily="Georgia,serif" fontSize="54" fontWeight="700" letterSpacing="8">Z-EXPERT</text>
-      <path d="M232 102h143" stroke="#f3bd55" strokeWidth="4" />
-      <text x="232" y="136" fill="#dce5ff" fontFamily="Montserrat,Arial,sans-serif" fontSize="17" fontWeight="700" letterSpacing="9">CLOTHING</text>
-      <text x="232" y="174" fill="#f3bd55" fontFamily="Georgia,serif" fontSize="20" fontStyle="italic">Much better, forever.</text>
+      <text x="198" y="78" fill="#ffffff" fontFamily="Georgia,serif" fontSize="30" fontWeight="700" letterSpacing="2">Z-EXPERT</text>
+      <path d="M198 94h185" stroke="#f3bd55" strokeWidth="4" />
+      <text x="198" y="120" fill="#dce5ff" fontFamily="Montserrat,Arial,sans-serif" fontSize="13" fontWeight="700" letterSpacing="6">CLOTHING</text>
+      <text x="198" y="162" fill="#f3bd55" fontFamily="Georgia,serif" fontSize="15" fontStyle="italic">Much better, forever.</text>
     </svg>
   );
 }
