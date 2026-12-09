@@ -18,7 +18,7 @@ function coloursOf(p: Product) {
   return p.cl && p.cl.length ? p.cl : ["Navy", "White", "Sand", "Olive"];
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const { wish, toggleWish, compare, toggleCompare, addLine, setQuick, showToast } = useStore();
   const sizes = sizesOf(product);
   const colours = coloursOf(product);
@@ -41,7 +41,7 @@ function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="item">
+    <article className="item" style={{ animationDelay: Math.min(index, 8) * 45 + "ms" }}>
       <div className="pic">
         {product.nw ? <span className="tag">New</span> : null}
         <button
@@ -216,7 +216,7 @@ export default function Shop() {
           Showing {visible.length} of {products.length} products
         </p>
         <div className="grid" id="grid">
-          {visible.map(p => <ProductCard key={p.n} product={p} />)}
+          {visible.map((p, i) => <ProductCard key={p.n} product={p} index={i} />)}
         </div>
         {visible.length === 0 && (
           <p id="empty">No products match your search. Try a different word or category.</p>

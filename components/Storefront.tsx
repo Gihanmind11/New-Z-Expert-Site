@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AdminModal from "./AdminModal";
+import Reveal from "./Reveal";
 import CartDrawer from "./CartDrawer";
 import { DtfSection, TrackSection } from "./DtfTrack";
 import Floating from "./Floating";
@@ -37,16 +38,16 @@ export default function Storefront() {
       <Header />
       <main id="top">
         <Hero />
-        <Collections />
-        <Shop />
-        <Bundles />
-        <DtfSection />
-        <WhyAbout />
-        <Wholesale />
-        <Reviews />
-        <TrackSection />
-        <Faq />
-        <Contact />
+        <Reveal><Collections /></Reveal>
+        <Reveal><Shop /></Reveal>
+        <Reveal><Bundles /></Reveal>
+        <Reveal><DtfSection /></Reveal>
+        <Reveal><WhyAbout /></Reveal>
+        <Reveal><Wholesale /></Reveal>
+        <Reveal><Reviews /></Reveal>
+        <Reveal><TrackSection /></Reveal>
+        <Reveal><Faq /></Reveal>
+        <Reveal><Contact /></Reveal>
       </main>
       <Footer />
       <CartDrawer />
