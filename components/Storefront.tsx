@@ -33,9 +33,6 @@ export default function Storefront() {
     <>
       <a className="skip" href="#top">Skip to content</a>
       <div id="prog" style={{ width: progress + "%" }} />
-      <div className="bar">
-        Shop clothing for men, women and kids. Contact us on WhatsApp to confirm delivery and payment options.
-      </div>
       <Header />
       <main id="top">
         <Hero />
