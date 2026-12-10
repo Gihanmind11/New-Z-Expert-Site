@@ -135,30 +135,14 @@ const ZONES = [
   ["Island-Wide Courier", "All other districts • 3–5 days"],
 ] as const;
 
-const STAGES: [string, number][] = [
-  ["Order Confirmed", 1],
-  ["Quality Checked & Packed", 2],
-  ["In Transit to Your Town", 3],
-  ["Out for Delivery", 3],
-];
-const STEP_LABELS = ["Confirmed", "Packed", "In Transit", "Delivered"];
-
 export function TrackSection() {
-  const { showToast } = useStore();
+  const { showToast, waLink } = useStore();
   const [input, setInput] = useState("");
-  const [title, setTitle] = useState("Sample Order #ZX-2026");
-  const [stat, setStat] = useState("Out for Delivery");
-  const [done, setDone] = useState(3);
 
   const track = () => {
     const v = input.trim();
-    if (!v) { showToast("Enter an Order ID or mobile number"); return; }
-    const code = v.toUpperCase().startsWith("ZX") ? v.toUpperCase() : "ZX-" + v.slice(-4);
-    const pick = STAGES[code.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % STAGES.length];
-    setTitle("Order #" + code);
-    setStat(pick[0]);
-    setDone(pick[1]);
-    showToast("Tracking updated for " + code);
+    if (!v) { showToast("Enter your order ID"); return; }
+    window.open(waLink(`Hi Z-Expert, could you please check the status of my order ${v}?`), "_blank");
   };
 
   return (
@@ -179,31 +163,21 @@ export function TrackSection() {
           <div>
             <b style={{ fontSize: 17, display: "block", marginBottom: 4 }}>Check your order status</b>
             <small style={{ color: "var(--mute)" }}>
-              Enter your WhatsApp order ID (e.g. <code>ZX-2026</code>) or mobile number to view courier progress.
+              Enter your order ID (e.g. <code>ZX-2026</code>) to request a status update from our team on WhatsApp.
             </small>
             <div className="trk-form">
-              <Label htmlFor="trk-in" className="sr-only">Order ID or mobile number</Label>
+              <Label htmlFor="trk-in" className="sr-only">Order ID</Label>
               <Input
-                id="trk-in" placeholder="Order ID or mobile (e.g. ZX-2026)"
+                id="trk-in" placeholder="Order ID (e.g. ZX-2026)"
                 value={input} onChange={e => setInput(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter") track(); }}
               />
               <Button type="button" variant="default" className="btn solid" id="trk-btn" style={{ padding: "12px 18px" }} onClick={track}>
-                Track
+                Request update
               </Button>
             </div>
             <div className="trk-res" id="trk-out">
-              <div>
-                <b id="trk-title">{title}</b> &mdash;{" "}
-                <span id="trk-stat" style={{ color: "#16a34a", fontWeight: 700 }}>{stat}</span>
-              </div>
-              <div className="steps">
-                {STEP_LABELS.map((label, i) => (
-                  <div className={"step" + (i < done ? " done" : "")} key={label}>
-                    <i>{i + 1}</i>{label}
-                  </div>
-                ))}
-              </div>
+              Live courier tracking is not connected yet. Our team can provide your order status on WhatsApp.
             </div>
           </div>
         </div>
