@@ -17,24 +17,6 @@ const CHIPS = [
   ["all", "All"], ["men", "Men"], ["women", "Women"], ["kids", "Kids"], ["saved", "Saved"],
 ] as const;
 
-const COLOUR_FILTERS = [
-  ["all", "All Colours"],
-  ["black", "Black"],
-  ["white", "White"],
-  ["navy", "Navy"],
-  ["olive", "Olive"],
-  ["sand", "Sand"],
-  ["grey", "Grey"],
-] as const;
-
-const PRICE_FILTERS = [
-  ["all", "All Prices"],
-  ["under2000", "Under LKR 2,000"],
-  ["2000-4000", "LKR 2,000 - 4,000"],
-  ["4000-6000", "LKR 4,000 - 6,000"],
-  ["above6000", "Above LKR 6,000"],
-] as const;
-
 function sizesOf(p: Product) {
   return p.sz && p.sz.length ? p.sz : p.cat === "kids" ? ["4", "6", "8", "10"] : ["S", "M", "L", "XL"];
 }
@@ -42,7 +24,7 @@ function coloursOf(p: Product) {
   return p.cl && p.cl.length ? p.cl : ["Navy", "White", "Sand", "Olive"];
 }
 
-function ProductCard({ product, index = 0, showModelView = false }: { product: Product; index?: number; showModelView?: boolean }) {
+function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const { wish, toggleWish, compare, toggleCompare, addLine, setQuick, showToast } = useStore();
   const sizes = sizesOf(product);
   const colours = coloursOf(product);
@@ -68,7 +50,6 @@ function ProductCard({ product, index = 0, showModelView = false }: { product: P
     <Card role="article" className="item" style={{ animationDelay: Math.min(index, 8) * 45 + "ms" }}>
       <div className="pic">
         {product.nw ? <Badge className="tag">New</Badge> : null}
-        {showModelView && <Badge className="tag model-badge">Model View</Badge>}
         <Button
           type="button" variant="ghost" size="icon" className="hrt" aria-label="Save to wishlist" aria-pressed={saved}
           onClick={() => toggleWish(product.n)}
@@ -77,13 +58,7 @@ function ProductCard({ product, index = 0, showModelView = false }: { product: P
         </Button>
         {product.img ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img 
-            src={product.img} 
-            alt={product.n} 
-            loading="lazy" 
-            decoding="async" 
-            className={showModelView ? "model-view" : ""}
-          />
+          <img src={product.img} alt={product.n} loading="lazy" decoding="async" />
         ) : (
           <ProductIcon icon={product.ic} />
         )}
@@ -149,9 +124,6 @@ export default function Shop() {
   } = useStore();
   const [voiceOk, setVoiceOk] = useState(false);
   const [listening, setListening] = useState(false);
-  const [colourFilter, setColourFilter] = useState("all");
-  const [priceFilter, setPriceFilter] = useState("all");
-  const [showModelView, setShowModelView] = useState(false);
 
   useEffect(() => {
     const SR = (window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown })
@@ -163,33 +135,10 @@ export default function Shop() {
     const q = query.trim().toLowerCase();
     const list = products
       .map((p, i) => ({ p, i }))
-      .filter(({ p }) => {
-        // Category filter
-        if (cur === "saved" && !wish.includes(p.n)) return false;
-        if (cur !== "all" && cur !== "saved" && p.cat !== cur) return false;
-        
-        // Search filter (name, description, category)
-        const searchText = `${p.n} ${p.d || ""} ${p.cat}`.toLowerCase();
-        if (q && !searchText.includes(q)) return false;
-        
-        // Colour filter
-        if (colourFilter !== "all") {
-          const colours = coloursOf(p).map(c => c.toLowerCase());
-          if (!colours.some(c => c.includes(colourFilter))) return false;
-        }
-        
-        // Price filter
-        if (priceFilter !== "all") {
-          const price = +p.p;
-          if (priceFilter === "under2000" && price >= 2000) return false;
-          if (priceFilter === "2000-4000" && (price < 2000 || price >= 4000)) return false;
-          if (priceFilter === "4000-6000" && (price < 4000 || price >= 6000)) return false;
-          if (priceFilter === "above6000" && price < 6000) return false;
-        }
-        
-        return true;
-      });
-    
+      .filter(({ p }) =>
+        (cur === "saved" ? wish.includes(p.n) : cur !== "all" ? p.cat === cur : true) &&
+        p.n.toLowerCase().includes(q)
+      );
     const offOf = (p: Product) => (p.o && +p.o > +p.p ? Math.round((1 - +p.p / +p.o) * 100) : 0);
     list.sort((a, b) =>
       sort === "lo" ? +a.p.p - +b.p.p :
@@ -199,7 +148,7 @@ export default function Shop() {
       a.i - b.i
     );
     return list.map(x => x.p);
-  }, [products, cur, wish, query, sort, colourFilter, priceFilter]);
+  }, [products, cur, wish, query, sort]);
 
   const startVoice = () => {
     type Rec = {
@@ -246,7 +195,7 @@ export default function Shop() {
         </div>
         <div className="toolbar">
           <Input
-            id="sq" type="search" placeholder="Search by name, colour, or category" aria-label="Search products"
+            id="sq" type="search" placeholder="Search products" aria-label="Search products"
             value={query} onChange={e => setQuery(e.target.value)}
           />
           <Select value={sort} onValueChange={v => setSort(v as SortKey)}>
@@ -261,26 +210,6 @@ export default function Shop() {
               <SelectItem value="off">Biggest discount</SelectItem>
             </SelectContent>
           </Select>
-          <Select value={colourFilter} onValueChange={setColourFilter}>
-            <SelectTrigger className="toolbar-select" aria-label="Filter by colour">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {COLOUR_FILTERS.map(([val, label]) => (
-                <SelectItem key={val} value={val}>{label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select value={priceFilter} onValueChange={setPriceFilter}>
-            <SelectTrigger className="toolbar-select" aria-label="Filter by price">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PRICE_FILTERS.map(([val, label]) => (
-                <SelectItem key={val} value={val}>{label}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
           {voiceOk && (
             <Button type="button" variant="outline" className={"rst" + (listening ? " on" : "")} id="mic" onClick={startVoice}>
               Voice
@@ -292,34 +221,13 @@ export default function Shop() {
           >
             Compare ({compare.length})
           </Button>
-          <Button
-            type="button" 
-            variant="outline" 
-            className={"rst" + (showModelView ? " on" : "")} 
-            onClick={() => setShowModelView(!showModelView)}
-            title="Toggle on-body model view"
-          >
-            Model View
-          </Button>
-          <Button 
-            type="button" 
-            variant="outline" 
-            className="rst" 
-            id="clr" 
-            onClick={() => {
-              resetFilters();
-              setColourFilter("all");
-              setPriceFilter("all");
-            }}
-          >
-            Reset
-          </Button>
+          <Button type="button" variant="outline" className="rst" id="clr" onClick={resetFilters}>Reset</Button>
         </div>
         <p className="res" id="cnt2" aria-live="polite">
           Showing {visible.length} of {products.length} products
         </p>
         <div className="grid" id="grid">
-          {visible.map((p, i) => <ProductCard key={p.n} product={p} index={i} showModelView={showModelView} />)}
+          {visible.map((p, i) => <ProductCard key={p.n} product={p} index={i} />)}
         </div>
         {visible.length === 0 && (
           <p id="empty">No products match your search. Try a different word or category.</p>
