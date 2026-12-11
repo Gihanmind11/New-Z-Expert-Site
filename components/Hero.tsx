@@ -84,7 +84,15 @@ export default function Hero() {
               transform: `perspective(900px) rotateY(${tilt.ry}deg) rotateX(${tilt.rx}deg)`,
               transition: "transform .18s",
             }}>
-              <HeroLogo />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img 
+                src="/products/hero-tshirt.jpg" 
+                alt="Z-Expert Warrior T-Shirt - Premium graphic tee"
+                className="hero-product-img"
+                loading="eager"
+                width={410}
+                height={520}
+              />
             </div>
             <div className="hero-float">
               <strong>Island-Wide COD</strong>
