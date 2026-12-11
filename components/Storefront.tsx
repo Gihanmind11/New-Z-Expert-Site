@@ -2,18 +2,31 @@
 
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
-import AdminModal from "./AdminModal";
-import Reveal from "./Reveal";
-import CartDrawer from "./CartDrawer";
-import { DtfSection, TrackSection } from "./DtfTrack";
-import Floating from "./Floating";
 import Header from "./Header";
 import Hero from "./Hero";
-import { AiStylistModal, CompareModal, QuickView, SpinModal } from "./Modals";
-import Shop from "./Shop";
-import {
-  Bundles, Collections, Contact, Faq, Footer, Reviews, Wholesale, WhyAbout,
-} from "./Sections";
+import Reveal from "./Reveal";
+import CartDrawer from "./CartDrawer";
+import Floating from "./Floating";
+import { DtfSection, TrackSection } from "./DtfTrack";
+import dynamic from "next/dynamic";
+
+// Lazy load heavy modals - they only load when user interacts
+const AdminModal = dynamic(() => import("./AdminModal"), { ssr: false });
+const AiStylistModal = dynamic(() => import("./Modals").then(mod => ({ default: mod.AiStylistModal })), { ssr: false });
+const CompareModal = dynamic(() => import("./Modals").then(mod => ({ default: mod.CompareModal })), { ssr: false });
+const QuickView = dynamic(() => import("./Modals").then(mod => ({ default: mod.QuickView })), { ssr: false });
+const SpinModal = dynamic(() => import("./Modals").then(mod => ({ default: mod.SpinModal })), { ssr: false });
+
+// Lazy load below-fold sections for faster initial paint
+const Collections = dynamic(() => import("./Sections").then(mod => ({ default: mod.Collections })), { ssr: false });
+const Shop = dynamic(() => import("./Shop"), { ssr: false });
+const Bundles = dynamic(() => import("./Sections").then(mod => ({ default: mod.Bundles })), { ssr: false });
+const WhyAbout = dynamic(() => import("./Sections").then(mod => ({ default: mod.WhyAbout })), { ssr: false });
+const Wholesale = dynamic(() => import("./Sections").then(mod => ({ default: mod.Wholesale })), { ssr: false });
+const Reviews = dynamic(() => import("./Sections").then(mod => ({ default: mod.Reviews })), { ssr: false });
+const Faq = dynamic(() => import("./Sections").then(mod => ({ default: mod.Faq })), { ssr: false });
+const Contact = dynamic(() => import("./Sections").then(mod => ({ default: mod.Contact })), { ssr: false });
+const Footer = dynamic(() => import("./Sections").then(mod => ({ default: mod.Footer })), { ssr: false });
 
 export default function Storefront() {
   const [progress, setProgress] = useState(0);

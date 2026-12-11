@@ -1,10 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import HeroCanvas from "./HeroCanvas";
 import { HeroLogo } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 import { useStore } from "./StoreProvider";
+
+// Lazy load Three.js canvas - it's decorative and shouldn't block first paint
+const HeroCanvas = dynamic(() => import("./HeroCanvas"), { 
+  ssr: false,
+  loading: () => null 
+});
 
 const pad = (v: number) => String(v).padStart(2, "0");
 
