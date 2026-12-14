@@ -84,9 +84,25 @@ export default function Header() {
         </nav>
         <div className="tools">
           {adminVisible && (
-            <Button variant="outline" size="sm" className="tb" id="adb" type="button" onClick={() => setAdminOpen(true)}>
-              Admin
-            </Button>
+            <>
+              <a 
+                href="/dashboard" 
+                className="tb" 
+                id="dashb" 
+                style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "8px 14px", fontWeight: "600" }}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+              </a>
+              <Button variant="outline" size="sm" className="tb" id="adb" type="button" onClick={() => setAdminOpen(true)}>
+                Admin
+              </Button>
+            </>
           )}
           <div className="pal" ref={palRef}>
             <Button

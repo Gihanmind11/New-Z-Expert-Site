@@ -162,6 +162,32 @@ export default function AdminModal() {
         <p className="lead" style={{ margin: "4px 0 0" }}>
           Add or edit sample products. Changes are saved only in this browser and are not shared with customers or other devices. Connect a secure backend before launch.
         </p>
+        <div className="pa" style={{ margin: "16px 0" }}>
+          <a 
+            href="/dashboard" 
+            style={{ 
+              display: "inline-flex", 
+              alignItems: "center", 
+              gap: "8px", 
+              padding: "10px 16px", 
+              background: "var(--accent)", 
+              color: "#fff", 
+              textDecoration: "none", 
+              borderRadius: "8px", 
+              fontWeight: "600",
+              fontSize: "14px"
+            }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            View Dashboard
+          </a>
+          <span style={{ color: "var(--mute)", fontSize: "12px" }}>Open full admin dashboard</span>
+        </div>
         <form id="pf" onSubmit={submit}>
           <Label htmlFor="fn" className="sr-only">Product name</Label>
           <Input id="fn" className="w" placeholder="Product name" required value={form.n} onChange={set("n")} />
