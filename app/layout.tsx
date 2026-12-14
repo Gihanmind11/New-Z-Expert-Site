@@ -19,18 +19,34 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Z-Expert Clothing | Wear Your Confidence",
+  title: {
+    template: "%s | Z-Expert Clothing",
+    default: "Z-Expert Clothing | Wear Your Confidence",
+  },
   description:
     "Discover everyday clothing at Z-Expert Clothing. Shop men, women and kids collections with easy WhatsApp ordering across Sri Lanka.",
   openGraph: {
     title: "Z-Expert Clothing | Much Better Forever",
     description: "Quality everyday clothing for men, women and kids. Order on WhatsApp.",
     type: "website",
+    locale: "en_LK",
+    siteName: "Z-Expert Clothing",
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@zexpertclothing",
+    creatorId: "123456789",
   },
   icons: {
     icon: "/icon.svg",
     apple: "/apple-icon.png",
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Z-Expert Clothing",
+  },
+  manifest: "/manifest.json",
 };
 
 export const viewport: Viewport = {

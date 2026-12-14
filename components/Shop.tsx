@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { CMAP } from "@/lib/data";
 import { ProductIcon } from "@/lib/icons";
 import type { Product, SortKey } from "@/lib/types";
@@ -64,6 +65,17 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
         )}
         <Button type="button" variant="secondary" size="sm" className="qvb" onClick={() => setQuick(product)}>Quick view</Button>
       </div>
+      <Image
+        src={product.img || `/placeholder-${product.cat}.jpg`}
+        alt={product.n}
+        width={300}
+        height={300}
+        className="product-image"
+        loading="lazy"
+        decoding="async"
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        priority={index < 3}
+      />
       <CardContent className="info">
         <h3>{product.n}</h3>
         <small>{product.d}</small>
