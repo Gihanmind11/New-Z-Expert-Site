@@ -71,7 +71,6 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
         width={300}
         height={300}
         className="product-image"
-        loading="lazy"
         decoding="async"
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         priority={index < 3}

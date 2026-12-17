@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PALETTES } from "@/lib/data";
-import { BrandCopy, BrandMark } from "@/lib/icons";
+import { PlainMark } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useStore } from "./StoreProvider";
@@ -58,8 +58,8 @@ export default function Header() {
     <header className={scrolled ? "sc" : undefined}>
       <div className="wrap nav">
         <a className="brand" href="#top" aria-label="Z-Expert Clothing home">
-          <BrandMark />
-          <BrandCopy />
+          <PlainMark />
+          Z-EXPERT
         </a>
         <Button
           variant="ghost" size="sm" className="menu" type="button" aria-expanded={menuOpen} aria-controls="links"

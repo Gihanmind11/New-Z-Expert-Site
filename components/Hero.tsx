@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { HeroLogo } from "@/lib/icons";
+import { PlainMark } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 import { useStore } from "./StoreProvider";
 
@@ -84,7 +84,7 @@ export default function Hero() {
               transform: `perspective(900px) rotateY(${tilt.ry}deg) rotateX(${tilt.rx}deg)`,
               transition: "transform .18s",
             }}>
-              <HeroLogo />
+              <PlainMark className="mark" />
             </div>
             <div className="hero-float">
               <strong>Island-Wide COD</strong>
