@@ -59,6 +59,7 @@ export function AdminDashboard() {
 function AdminProducts({ products, setProducts }: { products: Product[]; setProducts: (p: Product[]) => void }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [isAdding, setIsAdding] = useState(false);
+  const [editingIdx, setEditingIdx] = useState<number | null>(null);
   const [form, setForm] = useState({
     n: "", cat: "men", p: "", o: "", st: "", d: "", sz: "", cl: "", nw: false
   });
@@ -97,6 +98,50 @@ function AdminProducts({ products, setProducts }: { products: Product[]; setProd
     }
   };
 
+  const handleEdit = (idx: number) => {
+    const product = products[idx];
+    setForm({
+      n: product.n,
+      cat: product.cat,
+      p: String(product.p),
+      o: product.o ? String(product.o) : "",
+      st: product.st === undefined ? "" : String(product.st),
+      d: product.d || "",
+      sz: (product.sz || []).join(", "),
+      cl: (product.cl || []).join(", "),
+      nw: !!product.nw
+    });
+    setEditingIdx(idx);
+    setIsAdding(true);
+  };
+
+  const handleUpdateProduct = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.n || !form.p) return;
+
+    const updatedProduct: Product = {
+      n: form.n.trim(),
+      cat: form.cat as Product["cat"],
+      p: +form.p,
+      d: form.d?.trim() || undefined,
+      o: form.o ? +form.o : undefined,
+      st: form.st ? +form.st : undefined,
+      nw: form.nw ? 1 : undefined,
+      sz: form.sz ? form.sz.split(",").map(s => s.trim()).filter(Boolean) : undefined,
+      cl: form.cl ? form.cl.split(",").map(c => c.trim()).filter(Boolean) : undefined,
+    };
+
+    if (editingIdx !== null) {
+      setProducts(prev => prev.map((p, i) => i === editingIdx ? updatedProduct : p));
+      setEditingIdx(null);
+    } else {
+      setProducts([updatedProduct, ...products]);
+    }
+
+    setForm({ n: "", cat: "men", p: "", o: "", st: "", d: "", sz: "", cl: "", nw: false });
+    setIsAdding(false);
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -116,14 +161,16 @@ function AdminProducts({ products, setProducts }: { products: Product[]; setProd
         </div>
 
         {isAdding && (
-          <form onSubmit={handleAddProduct} style={{ 
+          <form onSubmit={handleUpdateProduct} style={{ 
             padding: "20px", 
             marginBottom: "20px", 
             background: "var(--card)", 
             borderRadius: "12px",
             border: "1px solid var(--line)"
           }}>
-            <h3 style={{ margin: "0 0 16px" }}>Add New Product</h3>
+            <h3 style={{ margin: "0 0 16px" }}>
+              {editingIdx !== null ? "Edit Product" : "Add New Product"}
+            </h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "16px" }}>
               <div>
                 <label style={{ display: "block", marginBottom: "8px", fontWeight: "600" }}>Product Name</label>
@@ -221,7 +268,21 @@ function AdminProducts({ products, setProducts }: { products: Product[]; setProd
               <label htmlFor="newBadge">Show "New" badge</label>
             </div>
             <div style={{ marginTop: "20px", display: "flex", gap: "12px" }}>
-              <Button type="submit" variant="default">Add Product</Button>
+              <Button type="submit" variant="default">
+                {editingIdx !== null ? "Update Product" : "Add Product"}
+              </Button>
+              {editingIdx !== null && (
+                <Button 
+                  variant="outline" 
+                  onClick={() => {
+                    setEditingIdx(null);
+                    setForm({ n: "", cat: "men", p: "", o: "", st: "", d: "", sz: "", cl: "", nw: false });
+                    setIsAdding(false);
+                  }}
+                >
+                  Cancel
+                </Button>
+              )}
             </div>
           </form>
         )}
@@ -285,7 +346,7 @@ function AdminProducts({ products, setProducts }: { products: Product[]; setProd
                       <Button 
                         size="sm" 
                         variant="outline"
-                        onClick={() => alert("Edit functionality coming soon!")}
+                        onClick={() => handleEdit(idx)}
                       >
                         Edit
                       </Button>
