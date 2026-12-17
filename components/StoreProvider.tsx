@@ -10,11 +10,19 @@ import {
   PALETTES, PALETTE_VARS, SPIN_PRIZES,
 } from "@/lib/data";
 import type {
-  CartLine, Product, ShopCfg, ShopSettings, SortKey,
+  CartLine, Order, OrderStatus, Product, ShopCfg, ShopSettings, SortKey,
 } from "@/lib/types";
 
 interface StoreCtx {
   products: Product[];
+  /** Replace the product list and persist it (zx-store). Returns false if browser storage failed. */
+  saveProducts: (list: Product[]) => boolean;
+  /** Merge + persist shop settings (zx-store). Returns false if browser storage failed. */
+  saveSettings: (s: ShopSettings) => boolean;
+  orders: Order[];
+  recordOrder: (o: Omit<Order, "id" | "date" | "status">) => Order;
+  updateOrderStatus: (id: string, status: OrderStatus) => void;
+  deleteOrder: (id: string) => void;
   cfg: ShopCfg;
   fee: number;
   freeOver: number;
@@ -92,6 +100,7 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
   const [fee, setFee] = useState(DEFAULT_FEE);
   const [freeOver, setFreeOver] = useState(DEFAULT_FREE_OVER);
 
+  const [orders, setOrders] = useState<Order[]>([]);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [wish, setWish] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
@@ -137,6 +146,7 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
     }
     setCart(load<CartLine[]>("zx-cart", []));
     setWish(load<string[]>("zx-wish", []));
+    setOrders(load<Order[]>("zx-orders", []));
     try { setDark(localStorage.getItem("zx-theme") ? localStorage.getItem("zx-theme") === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches); } catch { /* noop */ }
     try { const sp = localStorage.getItem("zx-pal"); if (sp !== null && PALETTES[+sp]) setPaletteIdx(+sp); } catch { /* noop */ }
     const pr = load<{ i: number } | null>("zx-spin", null);
@@ -148,6 +158,7 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { if (loaded.current) save("zx-cart", cart); }, [cart]);
   useEffect(() => { if (loaded.current) save("zx-wish", wish); }, [wish]);
+  useEffect(() => { if (loaded.current) save("zx-orders", orders); }, [orders]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -225,8 +236,76 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
     window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`, "_blank");
   }, []);
 
+  /* ---- dashboard persistence (products/settings share the zx-store key) ---- */
+  const persistStore = useCallback((nextProducts: Product[], nextSettings: ShopSettings): boolean => {
+    try {
+      localStorage.setItem("zx-store", JSON.stringify({ products: nextProducts, settings: nextSettings }));
+      return true;
+    } catch { return false; }
+  }, []);
+
+  const saveProducts = useCallback((list: Product[]): boolean => {
+    setProducts(list);
+    return persistStore(list, { cfg, fee, freeOver });
+  }, [cfg, fee, freeOver, persistStore]);
+
+  const saveSettings = useCallback((s: ShopSettings): boolean => {
+    const nextCfg = s.cfg ? { ...cfg, ...s.cfg } : cfg;
+    const nextFee = s.fee !== undefined ? +s.fee : fee;
+    const nextFree = s.freeOver !== undefined ? +s.freeOver : freeOver;
+    setCfg(nextCfg); setFee(nextFee); setFreeOver(nextFree);
+    return persistStore(products, { cfg: nextCfg, fee: nextFee, freeOver: nextFree });
+  }, [cfg, fee, freeOver, products, persistStore]);
+
+  /** Adjust stock by ordered quantities (deltaPerQty: -1 depletes, +1 restocks). Pure. */
+  const withStockDelta = (base: Product[], lines: CartLine[], deltaPerQty: number): Product[] => {
+    const byName = new Map<string, number>();
+    lines.forEach(l => byName.set(l.n, (byName.get(l.n) || 0) + l.q));
+    return base.map(p => {
+      const q = byName.get(p.n);
+      if (!q || p.st === undefined) return p;
+      return { ...p, st: Math.max(0, p.st + deltaPerQty * q) };
+    });
+  };
+
+  const recordOrder = useCallback((input: Omit<Order, "id" | "date" | "status">): Order => {
+    const order: Order = {
+      ...input,
+      id: `ZX-${Date.now().toString(36).toUpperCase().slice(-6)}`,
+      date: new Date().toISOString(),
+      status: "pending",
+    };
+    setOrders(prev => [order, ...prev]);
+    const next = withStockDelta(products, order.lines, -1);
+    if (next.some((p, i) => p !== products[i])) {
+      setProducts(next);
+      persistStore(next, { cfg, fee, freeOver });
+    }
+    return order;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [products, cfg, fee, freeOver, persistStore]);
+
+  const updateOrderStatus = useCallback((id: string, status: OrderStatus) => {
+    const ord = orders.find(o => o.id === id);
+    if (!ord || ord.status === status) return;
+    setOrders(prev => prev.map(o => (o.id === id ? { ...o, status } : o)));
+    const wasCancelled = ord.status === "cancelled";
+    const nowCancelled = status === "cancelled";
+    if (wasCancelled !== nowCancelled) {
+      const next = withStockDelta(products, ord.lines, nowCancelled ? 1 : -1);
+      setProducts(next);
+      persistStore(next, { cfg, fee, freeOver });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orders, products, cfg, fee, freeOver, persistStore]);
+
+  const deleteOrder = useCallback((id: string) => {
+    setOrders(prev => prev.filter(o => o.id !== id));
+  }, []);
+
   const value = useMemo<StoreCtx>(() => ({
-    products, cfg, fee, freeOver,
+    products, saveProducts, saveSettings, orders, recordOrder, updateOrderStatus, deleteOrder,
+    cfg, fee, freeOver,
     waLink: (text: string) => `https://wa.me/${cfg.phone}?text=${encodeURIComponent(text)}`,
     share,
     cart,
@@ -245,7 +324,8 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
     paletteIdx, setPalette: setPaletteIdx,
     showToast,
   }), [
-    products, cfg, fee, freeOver, share, cart, addLine, changeQty, disc, freeDelivery,
+    products, saveProducts, saveSettings, orders, recordOrder, updateOrderStatus, deleteOrder,
+    cfg, fee, freeOver, share, cart, addLine, changeQty, disc, freeDelivery,
     wish, toggleWish, compare, toggleCompare, cur, query, sort, resetFilters,
     drawerOpen, quick, compareOpen, spinOpen, spinPrizeIdx, applySpinPrize,
     aiOpen, adminOpen, adminVisible, dark, paletteIdx, showToast,

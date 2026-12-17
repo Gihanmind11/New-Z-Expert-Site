@@ -42,7 +42,7 @@ function shrink(f: File): Promise<string> {
 }
 
 export default function AdminModal() {
-  const { adminOpen, setAdminOpen, products, cfg, fee, freeOver } = useStore();
+  const { adminOpen, setAdminOpen, products, cfg, fee, freeOver, saveProducts, saveSettings } = useStore();
   const [list, setList] = useState<Product[]>(products);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [editIdx, setEditIdx] = useState(-1);
@@ -143,12 +143,12 @@ export default function AdminModal() {
       fee: Math.max(0, +shop.fee || 0),
       freeOver: Math.max(0, +shop.free || 0),
     };
-    try {
-      localStorage.setItem("zx-store", JSON.stringify({ settings, products: list }));
-      setStatus("Saved in this browser. Reloading storefront...");
-      setTimeout(() => location.reload(), 700);
-    } catch {
-      setStatus("Could not save. Try smaller product photos or remove some items.");
+    const ok = saveProducts(list) && saveSettings(settings);
+    if (ok) {
+      setDirty(false);
+      setStatus("Published — the storefront updates immediately.");
+    } else {
+      setStatus("Could not save fully. Browser storage may be full — try smaller product photos or remove some items.");
     }
   };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { burst, money } from "@/lib/utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ import { useStore } from "./StoreProvider";
 export default function CartDrawer() {
   const {
     cart, cartCount, changeQty, disc, setDisc, freeDelivery, fee, freeOver,
-    cfg, drawerOpen, setDrawerOpen, showToast, waLink,
+    cfg, drawerOpen, setDrawerOpen, showToast, waLink, recordOrder,
   } = useStore();
   const [promo, setPromo] = useState("");
   const [name, setName] = useState("");
@@ -23,6 +23,8 @@ export default function CartDrawer() {
   const [addr, setAddr] = useState("");
   const [pay, setPay] = useState("Cash on delivery");
   const [err, setErr] = useState("");
+  /** Guards against recording the same WhatsApp send twice (double stock decrement). */
+  const sentSig = useRef("");
 
   useEffect(() => {
     try {
@@ -60,6 +62,14 @@ export default function CartDrawer() {
     }
     setErr("");
     try { localStorage.setItem("zx-cust", JSON.stringify({ n: name.trim(), p, a: addr.trim() })); } catch { /* noop */ }
+    const sig = JSON.stringify({ cart, total, p, pay });
+    if (sentSig.current !== sig) {
+      sentSig.current = sig;
+      recordOrder({
+        customer: { name: name.trim(), phone: p, address: addr.trim() },
+        lines: cart.map(l => ({ ...l })), subtotal, discount, delivery, total, payment: pay,
+      });
+    }
     const lines = cart.map(l => `${l.q} x ${l.n} (Size ${l.s}, ${l.c}) - ${money(l.p * l.q)}`).join("\n");
     const msg =
       `Hi Z-Expert, I would like to place an order.\n\n${lines}\n\nSubtotal: ${money(subtotal)}\n` +

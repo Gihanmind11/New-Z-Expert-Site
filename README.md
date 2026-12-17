@@ -1,7 +1,7 @@
 # Z-Expert Clothing — Next.js storefront
 
 Converted from the single-file `index.html` preview into a Next.js (App Router) project.
-The original `index.html` / `z_expert_clothing_live_preview.html` files are kept for reference and are not used by the app.
+The original `archive/index.html` / `archive/z_expert_clothing_live_preview.html` files are kept for reference and are not used by the app.
 
 ## Run
 

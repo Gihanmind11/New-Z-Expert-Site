@@ -41,3 +41,25 @@ export interface ShopSettings {
 }
 
 export type SortKey = "def" | "lo" | "hi" | "rt" | "off";
+
+export type OrderStatus =
+  | "pending"
+  | "confirmed"
+  | "processing"
+  | "shipped"
+  | "delivered"
+  | "cancelled";
+
+export interface Order {
+  id: string;
+  /** ISO timestamp */
+  date: string;
+  customer: { name: string; phone: string; address: string };
+  lines: CartLine[];
+  subtotal: number;
+  discount: number;
+  delivery: number;
+  total: number;
+  payment: string;
+  status: OrderStatus;
+}
